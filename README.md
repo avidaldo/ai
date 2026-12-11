@@ -32,7 +32,7 @@ Each stage belongs to one module: if you take only one, follow its rows, plus tw
 <tr><td align="right">3</td><td>🟧 Python for AI</td><td><a href="pia/setup/README.md#python-for-ai">Why Python rules AI</a>, although it is slow</td><td nowrap>19 Oct – 1 Nov</td></tr>
 <tr><td align="right">4</td><td>🟧 Working with data</td><td><a href="pia/python-data-essentials/README.md">Python data essentials</a>: NumPy for arrays and pandas for tables</td><td nowrap>26 Oct – 6 Dec</td></tr>
 <tr><td align="right">5</td><td>🟦 Supervised learning</td><td><a href="saa/supervised-learning/README.md">Supervised learning</a>: regression, classification, and how to tell whether a model really works; <a href="saa/data-preparation/README.md">Data preparation</a> after its part 3; the property-valuation project alongside, until Christmas; part 4, classification, 25–31 Jan</td><td nowrap>9 Nov – 31 Jan</td></tr>
-<tr><td align="right">6</td><td>🟧 Building with language models</td><td>Local and remote models, prompts, structured output, testing a component that uses a model <em>(coming)</em></td><td nowrap>7 Dec – 17 Jan</td></tr>
+<tr><td align="right">6</td><td>🟧 Building with language models</td><td><a href="pia/llm-apps/README.md">Building with language models</a>: local and remote models, prompts, structured output, testing and measuring a component that uses a model</td><td nowrap>7 Dec – 17 Jan</td></tr>
 <tr><td></td><td colspan="2"><em>Christmas</em></td><td nowrap><em>22 Dec – 7 Jan</em></td></tr>
 <tr><td align="right">7</td><td>🟧 Serving models</td><td>A model behind a web API and a demo, in a container, deployed <em>(coming)</em></td><td nowrap>18–31 Jan</td></tr>
 <tr><th colspan="4"></th></tr>

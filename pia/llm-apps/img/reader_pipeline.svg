@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="432" viewBox="0 0 760 432" role="img" aria-label="The reader's flow: a ticket becomes messages, the model answers with JSON text, the code validates it; a valid answer gives status ok, an invalid one is asked again once and then gives needs_review, and no answer gives model_unavailable">
+<style><![CDATA[
+/* figures.css: colours and SVG classes shared by every figure (figures skill).
+   Paste it whole into the page's style element, or into a CDATA section inside a standalone .svg.
+   Never write a colour inline in a figure, so both themes work.
+   Theme: light, or dark when the viewer's system asks for it (prefers-color-scheme). A page with the
+   explain-html theme switch (radio buttons #theme-light, #theme-dark, #theme-auto) overrides that:
+   Light and Dark force a theme, Auto leaves it to the system. Each palette is written twice because a
+   media query and a :has() rule cannot share one block; a viewer without :has() follows the system. */
+:root {
+  color-scheme: light;
+  --bg: #fafaf8; --surface: #ffffff; --fg: #1d2530; --soft: #435061; --muted: #677383;
+  --line: #d8dde3; --lane: #eef1f4;
+  /* Six hues, each with a tint (-t) for box fills. Pick by meaning within the page, then keep it. */
+  --blue: #2563eb; --blue-t: #dce8fd; --orange: #c2410c; --orange-t: #fde6da; --pink: #be185d; --pink-t: #fbe2ee;
+  --teal: #0f766e; --teal-t: #d5efea; --purple: #6d3fd6; --purple-t: #e8e0fb; --grey: #9aa3ad; --grey-t: #e6e9ec;
+  /* Status: decided, open, proposal, withdrawn. */
+  --ok: #15803d; --open: #a16207; --prop: #2563eb; --no: #b91c1c;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #14181d; --surface: #1b2128; --fg: #e6eaee; --soft: #bac3cd; --muted: #909ba7;
+    --line: #2e3742; --lane: #232a32;
+    --blue: #6ea0ff; --blue-t: #1b2a45; --orange: #f08a5d; --orange-t: #3b2419; --pink: #f06aa8; --pink-t: #3a1a2b;
+    --teal: #4cc4b8; --teal-t: #143330; --purple: #b597f7; --purple-t: #2a2140; --grey: #7d8792; --grey-t: #2a3038;
+    --ok: #4ade80; --open: #fbbf24; --prop: #6ea0ff; --no: #f87171;
+  }
+}
+/* The theme switch's choices. The id inside :has() outranks the plain :root above, in any order. */
+:root:has(#theme-light:checked) {
+  color-scheme: light;
+  --bg: #fafaf8; --surface: #ffffff; --fg: #1d2530; --soft: #435061; --muted: #677383;
+  --line: #d8dde3; --lane: #eef1f4;
+  --blue: #2563eb; --blue-t: #dce8fd; --orange: #c2410c; --orange-t: #fde6da; --pink: #be185d; --pink-t: #fbe2ee;
+  --teal: #0f766e; --teal-t: #d5efea; --purple: #6d3fd6; --purple-t: #e8e0fb; --grey: #9aa3ad; --grey-t: #e6e9ec;
+  --ok: #15803d; --open: #a16207; --prop: #2563eb; --no: #b91c1c;
+}
+:root:has(#theme-dark:checked) {
+  color-scheme: dark;
+  --bg: #14181d; --surface: #1b2128; --fg: #e6eaee; --soft: #bac3cd; --muted: #909ba7;
+  --line: #2e3742; --lane: #232a32;
+  --blue: #6ea0ff; --blue-t: #1b2a45; --orange: #f08a5d; --orange-t: #3b2419; --pink: #f06aa8; --pink-t: #3a1a2b;
+  --teal: #4cc4b8; --teal-t: #143330; --purple: #b597f7; --purple-t: #2a2140; --grey: #7d8792; --grey-t: #2a3038;
+  --ok: #4ade80; --open: #fbbf24; --prop: #6ea0ff; --no: #f87171;
+}
+
+/* The figure block: finding as a title, the SVG, the source in the caption. */
+figure { margin: 24px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 10px; }
+figure .ftitle { font-weight: 650; margin: 0 0 10px; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+
+/* Text. */
+svg text { font-family: var(--sans); }
+.t { fill: var(--fg); font-size: 13px; }
+.ts { fill: var(--soft); font-size: 12px; }
+.tm { fill: var(--muted); font-size: 11px; }
+.tb { fill: var(--fg); font-size: 14px; font-weight: 650; }
+.tw { font-weight: 650; }
+.mono { font-family: var(--mono); }
+
+/* Colour in a hue (blue, orange, pink, teal, purple, grey): .c-blue colours text, .blue fills a mark,
+   .blue-t is a tinted box with a border, .l-blue is a line. */
+.c-blue { fill: var(--blue); } .c-orange { fill: var(--orange); } .c-pink { fill: var(--pink); }
+.c-teal { fill: var(--teal); } .c-purple { fill: var(--purple); } .c-grey { fill: var(--grey); }
+.c-ok { fill: var(--ok); } .c-open { fill: var(--open); } .c-prop { fill: var(--prop); } .c-no { fill: var(--no); }
+.blue { fill: var(--blue); } .orange { fill: var(--orange); } .pink { fill: var(--pink); }
+.teal { fill: var(--teal); } .purple { fill: var(--purple); } .grey { fill: var(--grey); }
+.blue-t { fill: var(--blue-t); stroke: var(--blue); stroke-width: 1.2; }
+.orange-t { fill: var(--orange-t); stroke: var(--orange); stroke-width: 1.2; }
+.pink-t { fill: var(--pink-t); stroke: var(--pink); stroke-width: 1.2; }
+.teal-t { fill: var(--teal-t); stroke: var(--teal); stroke-width: 1.2; }
+.purple-t { fill: var(--purple-t); stroke: var(--purple); stroke-width: 1.2; }
+.grey-t { fill: var(--grey-t); stroke: var(--grey); stroke-width: 1; }
+.l-blue { fill: none; stroke: var(--blue); stroke-width: 1.8; } .l-orange { fill: none; stroke: var(--orange); stroke-width: 1.8; }
+.l-pink { fill: none; stroke: var(--pink); stroke-width: 1.8; } .l-teal { fill: none; stroke: var(--teal); stroke-width: 1.8; }
+.l-purple { fill: none; stroke: var(--purple); stroke-width: 1.8; } .l-grey { fill: none; stroke: var(--grey); stroke-width: 1.8; }
+.dashed { stroke-dasharray: 6 4; }
+
+/* Boxes and arrows. */
+.node { fill: var(--surface); stroke: var(--soft); stroke-width: 1.3; }
+.node-new { fill: var(--purple-t); stroke: var(--purple); stroke-width: 1.6; }
+.node-dash { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.node-ok { fill: var(--surface); stroke: var(--ok); stroke-width: 1.6; }
+.node-open { fill: var(--surface); stroke: var(--open); stroke-width: 1.6; }
+.node-prop { fill: var(--surface); stroke: var(--prop); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.node-no { fill: var(--surface); stroke: var(--no); stroke-width: 1.3; stroke-dasharray: 3 3; }
+.card { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.lanebg { fill: var(--lane); }
+.arrow { fill: none; stroke: var(--soft); stroke-width: 1.4; marker-end: url(#ah); }
+.arrow-back { fill: none; stroke: var(--soft); stroke-width: 1.2; stroke-dasharray: 5 3; marker-end: url(#ah); }
+/* Dotted: an event, a notice nobody waits for (a stored value changes, a stream emits). */
+.arrow-event { fill: none; stroke: var(--soft); stroke-width: 1.6; stroke-dasharray: 0.5 4; stroke-linecap: round; marker-end: url(#ah); }
+/* A label that must sit over a line (a sequence lifeline): draw this rect behind the text first. */
+.mask { fill: var(--surface); }
+.ahp { fill: var(--soft); }
+/* Where branches meet again, after a decision: each runs into the dot as a link (a line with no head). */
+.dot { fill: var(--soft); }
+.link { fill: none; stroke: var(--soft); stroke-width: 1.4; }
+/* A frame around alternative paths in a sequence diagram: the border, the corner tab that names it (alt),
+   and the dashed line between two alternatives. */
+.frame { fill: none; stroke: var(--muted); stroke-width: 1; }
+.frame-tab { fill: var(--lane); stroke: var(--muted); stroke-width: 1; }
+.frame-sep { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+
+/* Charts. */
+.grid { stroke: var(--line); stroke-width: 1; }
+.axis { stroke: var(--soft); stroke-width: 1.2; }
+.dash { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.line-data { fill: none; stroke: var(--prop); stroke-width: 2; }
+.pt { fill: var(--prop); }
+.shade-full { fill: var(--teal); } .shade-half { fill: var(--teal); fill-opacity: .5; }
+.shade-light { fill: var(--teal); fill-opacity: .18; stroke: var(--teal); stroke-width: .8; }
+.faded { opacity: .28; }
+]]></style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" class="ahp"/>
+  </marker>
+</defs>
+<rect class="card" x="0.5" y="0.5" width="759" height="431" rx="10"/>
+<text class="tb" x="20" y="30">The reader: the code around the model decides what happens when an answer is wrong</text>
+
+<!-- the main path -->
+<rect class="orange-t" x="280" y="48" width="120" height="32" rx="6"/>
+<text class="t" x="340" y="69" text-anchor="middle">ticket</text>
+<path class="arrow" d="M340,80 V104"/>
+<rect class="orange-t" x="240" y="104" width="200" height="32" rx="6"/>
+<text class="t" x="340" y="125" text-anchor="middle">messages (<tspan class="mono">build_messages</tspan>)</text>
+<path class="arrow" d="M340,136 V160"/>
+<rect class="teal-t" x="240" y="160" width="200" height="40" rx="6"/>
+<text class="t" x="340" y="185" text-anchor="middle">model, with the JSON schema</text>
+<path class="arrow" d="M340,200 V224"/>
+<rect class="orange-t" x="240" y="224" width="200" height="32" rx="6"/>
+<text class="t" x="340" y="245" text-anchor="middle">JSON text</text>
+<path class="arrow" d="M340,256 V276"/>
+<polygon class="blue-t" points="340,276 450,316 340,356 230,316"/>
+<text class="t" x="340" y="313" text-anchor="middle">valid against</text>
+<text class="t mono" x="340" y="329" text-anchor="middle">TicketFields?</text>
+<path class="arrow" d="M340,356 V380"/>
+<text class="tm tw" x="348" y="372">valid</text>
+<rect class="node-ok" x="240" y="380" width="200" height="36" rx="6"/>
+<text class="t" x="340" y="403" text-anchor="middle">fields · status <tspan class="mono">ok</tspan></text>
+
+<!-- not valid: ask again, once -->
+<path class="arrow" d="M230,316 H160"/>
+<text class="tm tw" x="195" y="309" text-anchor="middle">not valid</text>
+<rect class="blue-t" x="20" y="294" width="140" height="44" rx="6"/>
+<text class="t" x="90" y="312" text-anchor="middle">ask again,</text>
+<text class="t" x="90" y="328" text-anchor="middle">with the error</text>
+<path class="arrow" d="M90,294 V180 H240"/>
+<text class="tm tw" x="98" y="244">once</text>
+
+<!-- still not valid -->
+<path class="arrow" d="M450,316 H590"/>
+<text class="tm tw" x="520" y="309" text-anchor="middle">still not valid</text>
+<rect class="node-open" x="590" y="296" width="150" height="44" rx="6"/>
+<text class="ts" x="665" y="314" text-anchor="middle">status</text>
+<text class="t mono" x="665" y="332" text-anchor="middle">needs_review</text>
+
+<!-- no answer -->
+<path class="arrow" d="M440,180 H590"/>
+<text class="tm tw" x="515" y="173" text-anchor="middle">no answer</text>
+<text class="tm" x="515" y="195" text-anchor="middle">server down,</text>
+<text class="tm" x="515" y="208" text-anchor="middle">timeout, quota</text>
+<rect class="node-no" x="590" y="158" width="150" height="44" rx="6"/>
+<text class="ts" x="665" y="176" text-anchor="middle">status</text>
+<text class="t mono" x="665" y="194" text-anchor="middle">model_unavailable</text>
+</svg>

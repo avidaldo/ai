@@ -18,7 +18,7 @@ La tokenización es increíblemente útil.   La| token|ización| es| increíble|
 A tokenización é incriblemente útil.      A| token|ización| é| in|crib|lement|e| útil|.      10 tokens
 ```
 
-English needs the fewest tokens because the text that tokenizers are built from is mostly English. That matters because models are limited, and charged, by tokens: the same content in Spanish or Galician costs more of both.
+English usually needs the fewest tokens, largely because most of the text that tokenizers are built from is English. That matters because models are limited, and charged, by tokens: the same content in Spanish or Galician costs more of both.
 
 ### Predicting the Next Token
 
@@ -84,4 +84,4 @@ To answer about documents that a model never saw, or that changed after its cuto
 
 - **Multimodal models** take images, audio or video as input, turned into a sequence of tokens too, and some also produce them.
 - **Embeddings:** a related kind of model turns a whole text into a list of numbers, a vector, so that texts with similar meanings get vectors close to each other. That is how applications search by meaning, and often how RAG finds its passages. How embeddings are learned is part of the topic on how language models work *(coming)*.
-- **Open-weight and closed models:** some companies publish a model's weights, its learned parameters, so that anyone can download it and run it on their own computer, with a tool such as Ollama, without their data leaving it. Others can only be used through the company's API, paying per token. Open weights are not open source: the training data and code are usually not published, and the licence may restrict how the model is used. Calling both kinds is explained in the topic on building with language models *(coming)*.
+- **Open-weight and closed models:** some companies publish a model's weights, its learned parameters, so that anyone can download it and run it on their own computer, with a tool such as Ollama, without their data leaving it. Others can only be used through the company's API, paying per token. Open weights are not open source: the training data and code are usually not published, and the licence may restrict how the model is used. Calling both kinds is explained in [Building with language models](../../../pia/llm-apps/README.md).

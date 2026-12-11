@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="236" viewBox="0 0 760 236" role="img" aria-label="Three separate calls to the model, each sending a longer list of messages: the system message, every earlier user and assistant message, and the new user message; your program adds each answer to the conversation it sends in the next call">
+<style><![CDATA[
+/* figures.css: colours and SVG classes shared by every figure (figures skill).
+   Paste it whole into the page's style element, or into a CDATA section inside a standalone .svg.
+   Never write a colour inline in a figure, so both themes work.
+   Theme: light, or dark when the viewer's system asks for it (prefers-color-scheme). A page with the
+   explain-html theme switch (radio buttons #theme-light, #theme-dark, #theme-auto) overrides that:
+   Light and Dark force a theme, Auto leaves it to the system. Each palette is written twice because a
+   media query and a :has() rule cannot share one block; a viewer without :has() follows the system. */
+:root {
+  color-scheme: light;
+  --bg: #fafaf8; --surface: #ffffff; --fg: #1d2530; --soft: #435061; --muted: #677383;
+  --line: #d8dde3; --lane: #eef1f4;
+  /* Six hues, each with a tint (-t) for box fills. Pick by meaning within the page, then keep it. */
+  --blue: #2563eb; --blue-t: #dce8fd; --orange: #c2410c; --orange-t: #fde6da; --pink: #be185d; --pink-t: #fbe2ee;
+  --teal: #0f766e; --teal-t: #d5efea; --purple: #6d3fd6; --purple-t: #e8e0fb; --grey: #9aa3ad; --grey-t: #e6e9ec;
+  /* Status: decided, open, proposal, withdrawn. */
+  --ok: #15803d; --open: #a16207; --prop: #2563eb; --no: #b91c1c;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #14181d; --surface: #1b2128; --fg: #e6eaee; --soft: #bac3cd; --muted: #909ba7;
+    --line: #2e3742; --lane: #232a32;
+    --blue: #6ea0ff; --blue-t: #1b2a45; --orange: #f08a5d; --orange-t: #3b2419; --pink: #f06aa8; --pink-t: #3a1a2b;
+    --teal: #4cc4b8; --teal-t: #143330; --purple: #b597f7; --purple-t: #2a2140; --grey: #7d8792; --grey-t: #2a3038;
+    --ok: #4ade80; --open: #fbbf24; --prop: #6ea0ff; --no: #f87171;
+  }
+}
+/* The theme switch's choices. The id inside :has() outranks the plain :root above, in any order. */
+:root:has(#theme-light:checked) {
+  color-scheme: light;
+  --bg: #fafaf8; --surface: #ffffff; --fg: #1d2530; --soft: #435061; --muted: #677383;
+  --line: #d8dde3; --lane: #eef1f4;
+  --blue: #2563eb; --blue-t: #dce8fd; --orange: #c2410c; --orange-t: #fde6da; --pink: #be185d; --pink-t: #fbe2ee;
+  --teal: #0f766e; --teal-t: #d5efea; --purple: #6d3fd6; --purple-t: #e8e0fb; --grey: #9aa3ad; --grey-t: #e6e9ec;
+  --ok: #15803d; --open: #a16207; --prop: #2563eb; --no: #b91c1c;
+}
+:root:has(#theme-dark:checked) {
+  color-scheme: dark;
+  --bg: #14181d; --surface: #1b2128; --fg: #e6eaee; --soft: #bac3cd; --muted: #909ba7;
+  --line: #2e3742; --lane: #232a32;
+  --blue: #6ea0ff; --blue-t: #1b2a45; --orange: #f08a5d; --orange-t: #3b2419; --pink: #f06aa8; --pink-t: #3a1a2b;
+  --teal: #4cc4b8; --teal-t: #143330; --purple: #b597f7; --purple-t: #2a2140; --grey: #7d8792; --grey-t: #2a3038;
+  --ok: #4ade80; --open: #fbbf24; --prop: #6ea0ff; --no: #f87171;
+}
+
+/* The figure block: finding as a title, the SVG, the source in the caption. */
+figure { margin: 24px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 10px; }
+figure .ftitle { font-weight: 650; margin: 0 0 10px; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+
+/* Text. */
+svg text { font-family: var(--sans); }
+.t { fill: var(--fg); font-size: 13px; }
+.ts { fill: var(--soft); font-size: 12px; }
+.tm { fill: var(--muted); font-size: 11px; }
+.tb { fill: var(--fg); font-size: 14px; font-weight: 650; }
+.tw { font-weight: 650; }
+.mono { font-family: var(--mono); }
+
+/* Colour in a hue (blue, orange, pink, teal, purple, grey): .c-blue colours text, .blue fills a mark,
+   .blue-t is a tinted box with a border, .l-blue is a line. */
+.c-blue { fill: var(--blue); } .c-orange { fill: var(--orange); } .c-pink { fill: var(--pink); }
+.c-teal { fill: var(--teal); } .c-purple { fill: var(--purple); } .c-grey { fill: var(--grey); }
+.c-ok { fill: var(--ok); } .c-open { fill: var(--open); } .c-prop { fill: var(--prop); } .c-no { fill: var(--no); }
+.blue { fill: var(--blue); } .orange { fill: var(--orange); } .pink { fill: var(--pink); }
+.teal { fill: var(--teal); } .purple { fill: var(--purple); } .grey { fill: var(--grey); }
+.blue-t { fill: var(--blue-t); stroke: var(--blue); stroke-width: 1.2; }
+.orange-t { fill: var(--orange-t); stroke: var(--orange); stroke-width: 1.2; }
+.pink-t { fill: var(--pink-t); stroke: var(--pink); stroke-width: 1.2; }
+.teal-t { fill: var(--teal-t); stroke: var(--teal); stroke-width: 1.2; }
+.purple-t { fill: var(--purple-t); stroke: var(--purple); stroke-width: 1.2; }
+.grey-t { fill: var(--grey-t); stroke: var(--grey); stroke-width: 1; }
+.l-blue { fill: none; stroke: var(--blue); stroke-width: 1.8; } .l-orange { fill: none; stroke: var(--orange); stroke-width: 1.8; }
+.l-pink { fill: none; stroke: var(--pink); stroke-width: 1.8; } .l-teal { fill: none; stroke: var(--teal); stroke-width: 1.8; }
+.l-purple { fill: none; stroke: var(--purple); stroke-width: 1.8; } .l-grey { fill: none; stroke: var(--grey); stroke-width: 1.8; }
+.dashed { stroke-dasharray: 6 4; }
+
+/* Boxes and arrows. */
+.node { fill: var(--surface); stroke: var(--soft); stroke-width: 1.3; }
+.node-new { fill: var(--purple-t); stroke: var(--purple); stroke-width: 1.6; }
+.node-dash { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.node-ok { fill: var(--surface); stroke: var(--ok); stroke-width: 1.6; }
+.node-open { fill: var(--surface); stroke: var(--open); stroke-width: 1.6; }
+.node-prop { fill: var(--surface); stroke: var(--prop); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.node-no { fill: var(--surface); stroke: var(--no); stroke-width: 1.3; stroke-dasharray: 3 3; }
+.card { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.lanebg { fill: var(--lane); }
+.arrow { fill: none; stroke: var(--soft); stroke-width: 1.4; marker-end: url(#ah); }
+.arrow-back { fill: none; stroke: var(--soft); stroke-width: 1.2; stroke-dasharray: 5 3; marker-end: url(#ah); }
+/* Dotted: an event, a notice nobody waits for (a stored value changes, a stream emits). */
+.arrow-event { fill: none; stroke: var(--soft); stroke-width: 1.6; stroke-dasharray: 0.5 4; stroke-linecap: round; marker-end: url(#ah); }
+/* A label that must sit over a line (a sequence lifeline): draw this rect behind the text first. */
+.mask { fill: var(--surface); }
+.ahp { fill: var(--soft); }
+/* Where branches meet again, after a decision: each runs into the dot as a link (a line with no head). */
+.dot { fill: var(--soft); }
+.link { fill: none; stroke: var(--soft); stroke-width: 1.4; }
+/* A frame around alternative paths in a sequence diagram: the border, the corner tab that names it (alt),
+   and the dashed line between two alternatives. */
+.frame { fill: none; stroke: var(--muted); stroke-width: 1; }
+.frame-tab { fill: var(--lane); stroke: var(--muted); stroke-width: 1; }
+.frame-sep { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+
+/* Charts. */
+.grid { stroke: var(--line); stroke-width: 1; }
+.axis { stroke: var(--soft); stroke-width: 1.2; }
+.dash { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.line-data { fill: none; stroke: var(--prop); stroke-width: 2; }
+.pt { fill: var(--prop); }
+.shade-full { fill: var(--teal); } .shade-half { fill: var(--teal); fill-opacity: .5; }
+.shade-light { fill: var(--teal); fill-opacity: .18; stroke: var(--teal); stroke-width: .8; }
+.faded { opacity: .28; }
+]]></style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" class="ahp"/>
+  </marker>
+</defs>
+<rect class="card" x="0.5" y="0.5" width="759" height="235" rx="10"/>
+<text class="tb" x="20" y="30">The model remembers nothing: each call carries the whole conversation</text>
+
+<!-- Call 1 -->
+<text class="t tw" x="20" y="75">Call 1</text>
+<rect class="purple-t" x="80" y="56" width="62" height="28" rx="4"/>
+<text class="ts" x="111" y="74" text-anchor="middle">system</text>
+<rect class="orange-t" x="148" y="56" width="54" height="28" rx="4"/>
+<text class="ts" x="175" y="74" text-anchor="middle">user 1</text>
+<path class="arrow" d="M202,70 H560"/>
+<rect class="teal-t" x="560" y="52" width="84" height="36" rx="6"/>
+<text class="t tw" x="602" y="75" text-anchor="middle">the model</text>
+<path class="arrow" d="M644,70 H668"/>
+<rect class="teal-t" x="668" y="56" width="72" height="28" rx="4"/>
+<text class="ts" x="704" y="74" text-anchor="middle">answer 1</text>
+
+<!-- Answer 1 joins the conversation -->
+<path class="arrow-back" d="M704,84 V98 H251 V111"/>
+<rect class="mask" x="278" y="91" width="244" height="14"/>
+<text class="tm" x="400" y="102" text-anchor="middle">your program adds it to the conversation</text>
+
+<!-- Call 2 -->
+<text class="t tw" x="20" y="131">Call 2</text>
+<rect class="purple-t" x="80" y="112" width="62" height="28" rx="4"/>
+<text class="ts" x="111" y="130" text-anchor="middle">system</text>
+<rect class="orange-t" x="148" y="112" width="54" height="28" rx="4"/>
+<text class="ts" x="175" y="130" text-anchor="middle">user 1</text>
+<rect class="teal-t" x="208" y="112" width="86" height="28" rx="4"/>
+<text class="ts" x="251" y="130" text-anchor="middle">assistant 1</text>
+<rect class="orange-t" x="300" y="112" width="54" height="28" rx="4"/>
+<text class="ts" x="327" y="130" text-anchor="middle">user 2</text>
+<path class="arrow" d="M354,126 H560"/>
+<rect class="teal-t" x="560" y="108" width="84" height="36" rx="6"/>
+<text class="t tw" x="602" y="131" text-anchor="middle">the model</text>
+<path class="arrow" d="M644,126 H668"/>
+<rect class="teal-t" x="668" y="112" width="72" height="28" rx="4"/>
+<text class="ts" x="704" y="130" text-anchor="middle">answer 2</text>
+
+<!-- Answer 2 joins the conversation -->
+<path class="arrow-back" d="M704,140 V154 H403 V167"/>
+
+<!-- Call 3 -->
+<text class="t tw" x="20" y="187">Call 3</text>
+<rect class="purple-t" x="80" y="168" width="62" height="28" rx="4"/>
+<text class="ts" x="111" y="186" text-anchor="middle">system</text>
+<rect class="orange-t" x="148" y="168" width="54" height="28" rx="4"/>
+<text class="ts" x="175" y="186" text-anchor="middle">user 1</text>
+<rect class="teal-t" x="208" y="168" width="86" height="28" rx="4"/>
+<text class="ts" x="251" y="186" text-anchor="middle">assistant 1</text>
+<rect class="orange-t" x="300" y="168" width="54" height="28" rx="4"/>
+<text class="ts" x="327" y="186" text-anchor="middle">user 2</text>
+<rect class="teal-t" x="360" y="168" width="86" height="28" rx="4"/>
+<text class="ts" x="403" y="186" text-anchor="middle">assistant 2</text>
+<rect class="orange-t" x="452" y="168" width="54" height="28" rx="4"/>
+<text class="ts" x="479" y="186" text-anchor="middle">user 3</text>
+<path class="arrow" d="M506,182 H560"/>
+<rect class="teal-t" x="560" y="164" width="84" height="36" rx="6"/>
+<text class="t tw" x="602" y="187" text-anchor="middle">the model</text>
+<path class="arrow" d="M644,182 H668"/>
+<rect class="teal-t" x="668" y="168" width="72" height="28" rx="4"/>
+<text class="ts" x="704" y="186" text-anchor="middle">answer 3</text>
+
+<text class="tm" x="740" y="222" text-anchor="end">the server keeps nothing between calls</text>
+</svg>

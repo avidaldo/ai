@@ -1,0 +1,4 @@
+{"id": "T006", "label": "returns", "correct_category": "product"}
+{"id": "T017", "label": "product", "correct_category": "shipping"}
+{"id": "T023", "label": "product", "correct_category": "other"}
+{"id": "T051", "label": "billing", "correct_category": "account"}
