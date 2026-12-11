@@ -23,3 +23,9 @@ The tools of the whole year, and why AI is programmed in Python.
 | 6 | ★ core | [Why Python rules AI](why_python.md) | Python describes, compiled code computes: one matrix multiplication from a Python loop to a GPU |
 | | support | [Tic-tac-toe](https://github.com/avidaldo/python-tic-tac-toe) | Python from the basics to classes, one game at a time, for those who need more practice with the language itself; its second part, minimax, is a classic game-playing algorithm |
 | | deep dive | [compare-python-c-efficiency](https://github.com/avidaldo/compare-python-c-efficiency) | Measure it yourself: the same multiplication in Python, C, NumPy and CUDA |
+
+### Settings for your programs
+
+| # | Tier | Item | Content |
+| --- | --- | --- | --- |
+| 7 | ★ core | [Settings and secrets](settings_and_secrets.md) | Environment variables, `.env` files, keys out of Git, typed settings with `pydantic-settings`. Read with [Building with language models](../llm-apps/README.md), where a program first needs a key |
