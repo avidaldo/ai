@@ -27,6 +27,7 @@ The notebooks are grouped by what they teach: `algorithms/` (how each model lear
 | # | Tier | Item | Content |
 | --- | --- | --- | --- |
 | 9 | ★ core | [k-nearest neighbours](algorithms/neighbours/knn.ipynb) | A model that stores examples instead of learning parameters, and predicts from the most similar ones; why scaling matters; choosing *k* |
+| | deep dive | [The training error of k-NN](algorithms/neighbours/complementary/knn_training_error.ipynb) | Why each training row's own target lowers the training error of k-NN; leaving the row out of its own neighbours measures the model honestly and chooses *k* without the test set; leave-one-out cross-validation |
 | | deep dive | [Uniform and distance weights](algorithms/neighbours/complementary/knn_weights.ipynb) | How weighting the neighbours by their distance changes the decision boundary, and why it makes the training accuracy meaningless |
 | 10 | ★ core | [Error analysis: where a model fails](evaluation/error_analysis.ipynb) | Looking at errors instead of their average: by group, on a map, over time, in each direction; turning what you find into the next feature or model |
 
