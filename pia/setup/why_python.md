@@ -1,70 +1,70 @@
-# Why Python Rules AI
+# Por qué Python domina la IA
 
-## The Puzzle
+## El enigma
 
-Python is one of the slowest mainstream languages. It is interpreted: each line is translated while the program runs, so a loop runs tens of times slower than the same loop compiled from C. And AI is, above all, matrix multiplication, repeated trillions of times: every layer of a neural network and every step of a transformer's attention multiplies matrices. So how can Python be the main language of AI?
+Python es uno de los lenguajes más lentos de uso común. Es interpretado: cada línea se traduce mientras se ejecuta el programa, así que un bucle se ejecuta decenas de veces más despacio que el mismo bucle compilado desde C. Y la IA es, sobre todo, multiplicación de matrices, repetida billones de veces: cada capa de una red neuronal y cada paso de la atención de un transformer multiplica matrices. Entonces, ¿cómo puede ser Python el lenguaje principal de la IA?
 
-## The Answer: Python Describes, Compiled Code Computes
+## La respuesta: Python describe, el código compilado calcula
 
-In practice, Python almost never performs the heavy computation of an AI program. It **describes** what to compute and **calls** libraries that do it, and those libraries are written in compiled languages and run on hardware designed for the job:
+En la práctica, Python casi nunca realiza el cálculo pesado de un programa de IA. **Describe** qué calcular y **llama** a bibliotecas que lo hacen, y esas bibliotecas están escritas en lenguajes compilados y se ejecutan en hardware diseñado para ese trabajo:
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
-│ Python: notebooks, training scripts, data preparation        │  ← where AI developers work
+│ Python: notebooks, scripts de entrenamiento, preparar datos  │  ← donde trabajan los desarrolladores de IA
 ├──────────────────────────────────────────────────────────────┤
-│ Libraries: NumPy, pandas, scikit-learn, PyTorch, TensorFlow  │  ← Python interface, compiled core
+│ Bibliotecas: NumPy, pandas, scikit-learn, PyTorch, TensorFlow│  ← interfaz en Python, núcleo compilado
 ├──────────────────────────────────────────────────────────────┤
-│ Compiled engines: BLAS (C, Fortran), cuBLAS (CUDA), C++      │  ← expert-tuned code
+│ Motores compilados: BLAS (C, Fortran), cuBLAS (CUDA), C++    │  ← código optimizado por expertos
 ├──────────────────────────────────────────────────────────────┤
-│ Hardware: CPU cores, GPU with thousands of cores             │
+│ Hardware: núcleos de CPU, GPU con miles de núcleos           │
 └──────────────────────────────────────────────────────────────┘
 ```
 
-This is what it means to call Python a **glue language**: it connects fast components written in other languages. The slowness of its interpreter costs a little on each call, but nothing on the billions of operations performed inside each call.
+Esto es lo que significa llamar a Python un **lenguaje pegamento** (*glue language*): conecta componentes rápidos escritos en otros lenguajes. La lentitud de su intérprete cuesta un poco en cada llamada, pero nada en los miles de millones de operaciones que se realizan dentro de cada llamada.
 
-A glue language is a kind of **scripting language**: one made for writing programs quickly, which run straight away, without a compile step, and drive other software. Python's strengths are those of a good scripting language, and they are why AI developers work in Python and not in C:
+Un lenguaje pegamento es un tipo de **lenguaje de scripting**: uno hecho para escribir programas rápidamente, que se ejecutan enseguida, sin paso de compilación, y controlan otro software. Los puntos fuertes de Python son los de un buen lenguaje de scripting, y son la razón por la que los desarrolladores de IA trabajan en Python y no en C:
 
-- **It is easy to read and write.** Its code looks close to pseudocode, so scientists, analysts and students who are not professional programmers can use it, and programs are short: no types to declare, no memory to manage.
-- **It is interactive.** Notebooks and the interpreter run a piece of code and show the result at once, which is what exploring data and testing ideas requires.
-- **It connects easily to compiled code.** Libraries written in C, C++ or Fortran can be called from Python, through its C interface and tools such as Cython, ctypes and pybind11. This is what lets it be the glue.
-- **It has the ecosystem and the community.** NumPy, pandas, scikit-learn, PyTorch and Hugging Face are all used from Python, and new models, tutorials and research code are published in Python first. Because everyone uses it, most courses, answers and examples are in Python, which attracts even more users.
+- **Es fácil de leer y escribir.** Su código se parece al pseudocódigo, así que científicos, analistas y estudiantes que no son programadores profesionales pueden usarlo, y los programas son cortos: no hay tipos que declarar ni memoria que gestionar.
+- **Es interactivo.** Los notebooks y el intérprete ejecutan un fragmento de código y muestran el resultado al momento, que es lo que requiere explorar datos y probar ideas.
+- **Se conecta fácilmente con código compilado.** Las bibliotecas escritas en C, C++ o Fortran se pueden llamar desde Python, a través de su interfaz de C y de herramientas como Cython, ctypes y pybind11. Esto es lo que le permite ser el pegamento.
+- **Tiene el ecosistema y la comunidad.** NumPy, pandas, scikit-learn, PyTorch y Hugging Face se usan todos desde Python, y los nuevos modelos, tutoriales y código de investigación se publican primero en Python. Como todo el mundo lo usa, la mayoría de los cursos, respuestas y ejemplos están en Python, lo que atrae todavía más usuarios.
 
-## The Journey in Numbers
+## El recorrido en cifras
 
-The same multiplication of two large matrices, measured on one computer. Other computers give other numbers, but similar proportions.
+La misma multiplicación de dos matrices grandes, medida en un ordenador. Otros ordenadores dan otras cifras, pero proporciones parecidas.
 
-| How the matrices were multiplied | GFLOPS (billions of operations per second) | Compared with pure Python |
+| Cómo se multiplicaron las matrices | GFLOPS (miles de millones de operaciones por segundo) | Comparado con Python puro |
 |---|---|---|
-| Pure Python, three nested loops | 0.11 | 1× |
-| C, the same three loops | 2.4 | about 20× |
-| C, loops reordered to read memory in order | 35 | about 300× |
-| NumPy (BLAS, all CPU cores) | 500 | about 5,000× |
-| A hand-written CUDA kernel on the GPU (32-bit numbers) | 1,500 | about 15,000× |
-| cuBLAS on the GPU (32-bit numbers) | 17,000 | about 150,000× |
-| cuBLAS on the GPU (16-bit numbers, tensor cores) | 49,000 | about 450,000× |
+| Python puro, tres bucles anidados | 0,11 | 1× |
+| C, los mismos tres bucles | 2,4 | unas 20× |
+| C, bucles reordenados para leer la memoria en orden | 35 | unas 300× |
+| NumPy (BLAS, todos los núcleos de la CPU) | 500 | unas 5.000× |
+| Un kernel de CUDA escrito a mano en la GPU (números de 32 bits) | 1.500 | unas 15.000× |
+| cuBLAS en la GPU (números de 32 bits) | 17.000 | unas 150.000× |
+| cuBLAS en la GPU (números de 16 bits, *tensor cores*) | 49.000 | unas 450.000× |
 
-From the first row to the last, the same operation runs almost half a million times faster. And every row from NumPy downwards is started with a single line of Python.
+De la primera fila a la última, la misma operación se ejecuta casi medio millón de veces más rápido. Y todas las filas desde NumPy hacia abajo se lanzan con una sola línea de Python.
 
-## What Happens in a Real AI Workflow
+## Qué pasa en un flujo de trabajo de IA real
 
-Consider one step of training a neural network with PyTorch. In Python, the programmer writes something like "take this batch of examples, pass it through the model, measure the error, adjust the weights". Each of those phrases is one or a few Python calls. Behind them, PyTorch's C++ core decides what to do, and cuBLAS and other CUDA libraries perform billions of multiplications on the GPU. The Python part of each step takes microseconds; the GPU part takes milliseconds. Python's slowness is simply not where the time goes.
+Piensa en un paso del entrenamiento de una red neuronal con PyTorch. En Python, el programador escribe algo como "toma este lote de ejemplos, pásalo por el modelo, mide el error, ajusta los pesos". Cada una de esas frases es una o unas pocas llamadas de Python. Detrás de ellas, el núcleo en C++ de PyTorch decide qué hacer, y cuBLAS y otras bibliotecas de CUDA realizan miles de millones de multiplicaciones en la GPU. La parte de Python de cada paso tarda microsegundos; la parte de la GPU tarda milisegundos. La lentitud de Python simplemente no es donde se va el tiempo.
 
-The same is true outside deep learning: pandas runs its table operations in C, and scikit-learn trains its models in Cython, C and C++.
+Lo mismo ocurre fuera del aprendizaje profundo: pandas ejecuta sus operaciones con tablas en C, y scikit-learn entrena sus modelos en Cython, C y C++.
 
-## Why the Combination Works
+## Por qué funciona la combinación
 
-- **Each language does what it is best at.** Python for writing and trying ideas quickly; C, C++ and CUDA for computing at the speed of the hardware.
-- **Experts optimise once, everyone benefits.** A handful of specialists tune BLAS and cuBLAS for each new processor, and every Python program that multiplies matrices becomes faster without changing a line.
-- **The hardware keeps improving underneath.** When a new GPU arrives, the libraries are updated to use it, and Python code written years earlier runs on it unchanged.
+- **Cada lenguaje hace lo que mejor sabe hacer.** Python para escribir y probar ideas rápidamente; C, C++ y CUDA para calcular a la velocidad del hardware.
+- **Los expertos optimizan una vez, y todos se benefician.** Un puñado de especialistas ajusta BLAS y cuBLAS para cada nuevo procesador, y todo programa de Python que multiplica matrices se vuelve más rápido sin cambiar una línea.
+- **El hardware sigue mejorando por debajo.** Cuando llega una GPU nueva, las bibliotecas se actualizan para usarla, y el código de Python escrito años antes funciona en ella sin cambios.
 
-## The Limit: When the Glue Itself Is Slow
+## El límite: cuando el propio pegamento es lento
 
-The combination breaks down when a program does its heavy work in Python loops instead of library calls: for example, processing a dataset value by value in a `for` loop. Then the interpreter is back in the path of the work. The fix is almost always the same: express the work as operations on whole arrays or tables (**vectorisation**, which [Python data essentials](../python-data-essentials/README.md) practises with NumPy and pandas), or, when no library function fits, compile that part with a tool such as Numba.
+La combinación falla cuando un programa hace su trabajo pesado en bucles de Python en lugar de llamadas a bibliotecas: por ejemplo, procesar un conjunto de datos valor a valor en un bucle `for`. Entonces el intérprete vuelve a estar en el camino del trabajo. La solución casi siempre es la misma: expresar el trabajo como operaciones sobre arrays o tablas enteros (**vectorización**, que [Python para datos: lo esencial](../python-data-essentials/README.md) practica con NumPy y pandas), o, cuando ninguna función de biblioteca encaja, compilar esa parte con una herramienta como Numba.
 
-## Python Is Getting Faster, and It Doesn't Change the Picture
+## Python se está volviendo más rápido, y eso no cambia el panorama
 
-CPython itself is speeding up. Python 3.13 shipped an experimental *free-threaded* build without the global interpreter lock (GIL), so that threads can run Python code on several cores at once, and an experimental just-in-time compiler; in 3.14 the free-threaded build became officially supported, though still optional ([PEP 779](https://peps.python.org/pep-0779/)). These help programs whose time goes into Python code itself. They don't change the division of labour above: the heavy computation of AI still runs in compiled libraries.
+El propio CPython se está acelerando. Python 3.13 incluyó una versión experimental *free-threaded* sin el bloqueo global del intérprete (GIL), para que los hilos puedan ejecutar código de Python en varios núcleos a la vez, y un compilador *just-in-time* experimental; en 3.14 la versión *free-threaded* pasó a tener soporte oficial, aunque sigue siendo opcional ([PEP 779](https://peps.python.org/pep-0779/)). Esto ayuda a los programas cuyo tiempo se va en el propio código de Python. No cambia el reparto del trabajo descrito arriba: el cálculo pesado de la IA se sigue ejecutando en bibliotecas compiladas.
 
-## Measure It Yourself
+## Mídelo tú mismo
 
-[compare-python-c-efficiency](https://github.com/avidaldo/compare-python-c-efficiency) builds every row of the table above in notebooks you can run: the same multiplication in Python and in C, NumPy calling BLAS, and CUDA on a GPU, with optional notebooks on memory, compilers and GPU performance. It needs a C compiler, and an NVIDIA GPU or Google Colab for the GPU part.
+[compare-python-c-efficiency](https://github.com/avidaldo/compare-python-c-efficiency) construye cada fila de la tabla de arriba en notebooks que puedes ejecutar: la misma multiplicación en Python y en C, NumPy llamando a BLAS, y CUDA en una GPU, con notebooks opcionales sobre memoria, compiladores y rendimiento de la GPU. Necesita un compilador de C, y una GPU de NVIDIA o Google Colab para la parte de la GPU.

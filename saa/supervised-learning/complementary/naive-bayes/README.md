@@ -1,33 +1,33 @@
-# Naive Bayes, from the theorem to a spam filter
+# Naive Bayes, del teorema a un filtro de spam
 
-*Complementary: deep dive.*
+*Complementario: profundización.*
 
-For two classes, naive Bayes is a classifier of the same form as [logistic regression](../../algorithms/linear-models/logistic_regression.ipynb), but it sets its weights by counting the words of each class instead of by minimising an error.
+Para dos clases, naive Bayes es un clasificador de la misma forma que la [regresión logística](../../algorithms/linear-models/logistic_regression.ipynb), pero fija sus pesos contando las palabras de cada clase en lugar de minimizando un error.
 
-A spam filter built three times, each time with less code and more understanding: first Bayes' theorem on a single word, counted by hand; then a complete naive Bayes classifier in a few lines of Python, checked against scikit-learn's; finally the filter as a scikit-learn pipeline, compared with logistic regression, tuned for what each mistake costs, and examined message by message.
+Un filtro de spam construido tres veces, cada vez con menos código y más comprensión: primero el teorema de Bayes con una sola palabra, contada a mano; después un clasificador naive Bayes completo en unas pocas líneas de Python, comprobado frente al de scikit-learn; por último el filtro como un pipeline de scikit-learn, comparado con la regresión logística, ajustado según lo que cuesta cada error y examinado mensaje a mensaje.
 
-The data is the SMS Spam Collection: 5,574 real text messages labelled spam or ham (legitimate), downloaded on first use from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); it isn't stored with the notebooks.
+Los datos son la SMS Spam Collection: 5.574 mensajes de texto reales etiquetados como spam o ham (legítimos), que se descargan la primera vez que se usan desde el [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); no se guardan con los notebooks.
 
 ## Notebooks
 
-| # | Notebook | Content |
+| # | Notebook | Contenido |
 | --- | --- | --- |
-| 1 | [Bayes' theorem, one word at a time](one_word.ipynb) | Prior, likelihoods and posterior, counted on the messages for one word; why the posterior equals direct counting, and why the prior matters as much as the word |
-| 2 | [A naive Bayes classifier by hand](naive_bayes_by_hand.ipynb) | Why repeated messages are removed before splitting; the naive assumption, measured; word counts per class; smoothing for words a class has never seen; logarithms against underflow; the classifier as a class with scikit-learn's conventions, identical to `MultinomialNB` |
-| 3 | [The spam filter with scikit-learn](spam_filter_scikit_learn.ipynb) | Counts, presence, TF-IDF and word pairs, against a logistic regression, by cross-validation; a threshold for what each mistake costs; the messages it gets wrong; the words that weigh most, and what they reveal about how the data was collected; where naive Bayes stands today |
+| 1 | [El teorema de Bayes, palabra a palabra](one_word.ipynb) | Probabilidad a priori, verosimilitudes y probabilidad a posteriori, contadas en los mensajes para una palabra; por qué la probabilidad a posteriori coincide con contar directamente, y por qué la probabilidad a priori importa tanto como la palabra |
+| 2 | [Un clasificador naive Bayes a mano](naive_bayes_by_hand.ipynb) | Por qué se eliminan los mensajes repetidos antes de dividir; la suposición ingenua, medida; recuentos de palabras por clase; suavizado para las palabras que una clase nunca ha visto; logaritmos contra el desbordamiento por abajo; el clasificador como una clase con las convenciones de scikit-learn, idéntico a `MultinomialNB` |
+| 3 | [El filtro de spam con scikit-learn](spam_filter_scikit_learn.ipynb) | Recuentos, presencia, TF-IDF y pares de palabras, frente a una regresión logística, con validación cruzada; un umbral según lo que cuesta cada error; los mensajes en los que se equivoca; las palabras que más pesan, y lo que revelan sobre cómo se recogieron los datos; dónde está hoy naive Bayes |
 
-The notebooks explain the probability they use; the derivation of the theorem is in the deep dive [Probability and Bayes' theorem](../../../concepts/complementary/probability/README.md). Notebook 3 uses the pipelines, cross-validation and classification metrics of Supervised learning's path.
+Los notebooks explican la probabilidad que usan; la deducción del teorema está en la profundización [Probabilidad y teorema de Bayes](../../../concepts/complementary/probability/README.md). El notebook 3 usa los pipelines, la validación cruzada y las métricas de clasificación del itinerario de Aprendizaje supervisado.
 
-## Setup
+## Preparación
 
-The packages are those of the course repository's `requirements.txt`. Open the notebooks from this folder, so that `from sms_spam import load_sms_spam` finds the loader; the first run downloads the data (about 200 KB) into `data/`.
+Los paquetes son los del `requirements.txt` del repositorio del curso. Abre los notebooks desde esta carpeta, para que `from sms_spam import load_sms_spam` encuentre el cargador; la primera ejecución descarga los datos (unos 200 KB) en `data/`.
 
-## Going further
+## Para ir más allá
 
-- Replace the `&lt;#&gt;` and `&lt;URL&gt;` placeholders, and the colloquial forms that only one class uses, before vectorising, and measure how much of the filter's accuracy came from them.
-- Train the filter on part of the messages and update it with the rest using `MultinomialNB.partial_fit`, one batch at a time, as a filter on a phone would. `partial_fit` can't learn words it has never seen, so the vocabulary has to be fixed in advance: `HashingVectorizer(alternate_sign=False)` instead of `CountVectorizer`.
-- Calibrate the probabilities with `CalibratedClassifierCV` and compare their histogram with the one in *The spam filter with scikit-learn*.
+- Sustituye los marcadores `&lt;#&gt;` y `&lt;URL&gt;`, y las formas coloquiales que solo usa una clase, antes de vectorizar, y mide cuánta de la exactitud del filtro venía de ellos.
+- Entrena el filtro con parte de los mensajes y actualízalo con el resto usando `MultinomialNB.partial_fit`, un lote cada vez, como haría un filtro en un móvil. `partial_fit` no puede aprender palabras que nunca ha visto, así que el vocabulario tiene que fijarse de antemano: `HashingVectorizer(alternate_sign=False)` en lugar de `CountVectorizer`.
+- Calibra las probabilidades con `CalibratedClassifierCV` y compara su histograma con el de *El filtro de spam con scikit-learn*.
 
-## Source of the data
+## Origen de los datos
 
-Almeida, T. A., Gómez Hidalgo, J. M. and Yamakami, A. (2011). Contributions to the study of SMS spam filtering: new collection and results. *Proceedings of the 11th ACM Symposium on Document Engineering*, 259–262. The collection is in the [UCI Machine Learning Repository](https://doi.org/10.24432/C5CC84) and on [its authors' page](http://www.dt.fee.unicamp.br/~tiago/smsspamcollection/).
+Almeida, T. A., Gómez Hidalgo, J. M. y Yamakami, A. (2011). Contributions to the study of SMS spam filtering: new collection and results. *Proceedings of the 11th ACM Symposium on Document Engineering*, 259–262. La colección está en el [UCI Machine Learning Repository](https://doi.org/10.24432/C5CC84) y en [la página de sus autores](http://www.dt.fee.unicamp.br/~tiago/smsspamcollection/).

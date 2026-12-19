@@ -1,46 +1,48 @@
-# Building with Language Models
+# Construir con modelos de lenguaje
 
-How to use a language model from your own programs: calling it on your computer or through an API, what a call costs, what limits it and which settings change its answer, what a model needs to run on your own hardware, writing its instructions, getting answers your code can check, testing without a model, measuring whether it works, and finding the text it needs. The running example is the support inbox of a small online shop that sells outdoor gear, whose invented tickets and help centre are in `helpdesk/`.
+Cómo usar un modelo de lenguaje desde tus propios programas: llamarlo en tu ordenador o a través de una API, lo que cuesta una llamada, lo que la limita y qué ajustes cambian su respuesta, lo que necesita un modelo para funcionar en tu propio hardware, escribir sus instrucciones, obtener respuestas que tu código pueda comprobar, probar sin un modelo, medir si funciona y encontrar el texto que necesita. El ejemplo que se sigue es la bandeja de soporte de una pequeña tienda en línea de material de montaña, cuyas incidencias y centro de ayuda inventados están en `helpdesk/`.
 
-## Path
+<a id="path"></a>
 
-### Using a model
+## Itinerario
 
-| # | Tier | Item | Content |
+### Usar un modelo
+
+| # | Nivel | Elemento | Contenido |
 | --- | --- | --- | --- |
-| 1 | ★ core | [Calling a language model](calling_a_model.ipynb) | A model behind an API: server and client; a provider's model, its API key and Google's own library; a server on your computer, Ollama, and why, with its own library; OpenAI's own client and its Responses API; chat completions, the request that many servers accept, by hand and with the `openai` package; which way to use; the errors a call can raise |
-| 2 | ★ core | [Tokens, time and cost](tokens_and_cost.ipynb) | Tokens and tokenizers; the tokens of a call; prompt caching; the time of an answer; the cost of a call; choosing a model; counting tokens before a call |
-| 3 | ★ core | [Conversations and the context window](conversations_and_context.ipynb) | Roles; no memory between calls; how a conversation grows; the context window, and what the server does when a chat outgrows it; why a long context isn't free |
-| | deep dive | [When the server keeps the conversation](complementary/conversations_on_the_server.ipynb) | Google's Interactions API and OpenAI's Responses API, which can keep a conversation on the provider's servers; why the model still reads, and the provider still charges, all of it; what the server stores, deleting it, and `store=False`; Ollama's partial Responses API, which ignores a stored conversation without an error; who should keep the conversation |
-| 4 | ★ core | [Settings of the answer](answer_settings.ipynb) | Temperature; the length of the answer; thinking |
-| 5 | standard | [Running open-weight models](running_open_weight_models.ipynb) | What a downloaded model is: parameters, quantisation, licence; the memory of the weights and of the context; graphics card or processor; other local servers; where to run a model, and when running it yourself pays off |
+| 1 | ★ esencial | [Llamar a un modelo de lenguaje](calling_a_model.ipynb) | Un modelo detrás de una API: servidor y cliente; el modelo de un proveedor, su clave de API y la biblioteca propia de Google; un servidor en tu ordenador, Ollama, y por qué, con su propia biblioteca; el cliente propio de OpenAI y su Responses API; chat completions, la petición que aceptan muchos servidores, a mano y con el paquete `openai`; qué forma usar; los errores que puede lanzar una llamada |
+| 2 | ★ esencial | [Tokens, tiempo y coste](tokens_and_cost.ipynb) | Tokens y tokenizadores; los tokens de una llamada; la caché de *prompts*; el tiempo de una respuesta; el coste de una llamada; elegir un modelo; contar tokens antes de una llamada |
+| 3 | ★ esencial | [Conversaciones y la ventana de contexto](conversations_and_context.ipynb) | Roles; sin memoria entre llamadas; cómo crece una conversación; la ventana de contexto, y qué hace el servidor cuando un chat la desborda; por qué un contexto largo no es gratis |
+| | profundización | [Cuando el servidor guarda la conversación](complementary/conversations_on_the_server.ipynb) | La Interactions API de Google y la Responses API de OpenAI, que pueden guardar una conversación en los servidores del proveedor; por qué el modelo sigue leyéndola entera, y el proveedor sigue cobrándola entera; qué guarda el servidor, cómo borrarlo y `store=False`; la Responses API parcial de Ollama, que ignora una conversación guardada sin dar error; quién debería guardar la conversación |
+| 4 | ★ esencial | [Ajustes de la respuesta](answer_settings.ipynb) | Temperatura; la longitud de la respuesta; el razonamiento (*thinking*) |
+| 5 | estándar | [Ejecutar modelos de pesos abiertos](running_open_weight_models.ipynb) | Qué es un modelo descargado: parámetros, cuantización, licencia; la memoria de los pesos y del contexto; tarjeta gráfica o procesador; otros servidores locales; dónde ejecutar un modelo, y cuándo compensa ejecutarlo uno mismo |
 
-### A component that uses a model: the ticket reader
+### Un componente que usa un modelo: el lector de incidencias
 
-| # | Tier | Item | Content |
+| # | Nivel | Elemento | Contenido |
 | --- | --- | --- | --- |
-| 6 | ★ core | [Writing prompts](writing_prompts.ipynb) | Saying what you want; definitions and borderline rules in the system message; delimiters against prompt injection; examples in the prompt; prompts as code; trying prompts on other examples than the ones you measure with |
-| 7 | ★ core | [Structured output](structured_output.ipynb) | A Pydantic model as the contract; JSON and JSON Schema; JSON asked for in the prompt against a schema the server enforces; what a schema guarantees and what it doesn't |
-| 8 | ★ core | [Checking the model's answer](checking_the_answer.ipynb) | The `parse` helper; validating every answer and asking again with the error; what happens when an answer stays wrong or the model doesn't answer |
-| 9 | ★ core | [Testing without a model](testing_without_a_model.ipynb) | The model behind an interface; dependency injection; a stand-in for the model; tests with pytest; choosing the model in one place |
-| 10 | ★ core | [Measuring an LLM component](measuring_an_llm_component.ipynb) | Saved runs on labelled tickets; invalid output, accuracy and the confusion matrix; reading the disagreements and finding wrong labels; how far 60 examples can be trusted |
-| 11 | ★ core | [Comparing runs](comparing_runs.ipynb) | Time and tokens per ticket; a baseline of keyword rules; thinking, measured; every run in one table |
-| | ★ core | [Settings and secrets](../setup/settings_and_secrets.md), a setup note | Environment variables, `.env` files, keys out of Git, typed settings: how a program chooses its model without editing its code |
-| | ★ core | [A chatbot with guardrails, on a local or a remote model](https://github.com/avidaldo/ai-chat-guardrails), a worked example: levels 0–2 | Usage limits, input and output guards and a model as a judge around a chat model, each a layer you can switch on and off, with tests that need no model |
-| | deep dive | [The same worked example](https://github.com/avidaldo/ai-chat-guardrails): level 3 | A semantic guard, which finds blocked requests by meaning, with embeddings and a vector database |
+| 6 | ★ esencial | [Escribir prompts](writing_prompts.ipynb) | Decir lo que quieres; definiciones y reglas para los casos límite en el mensaje de sistema; delimitadores contra la inyección de *prompts*; ejemplos en el *prompt*; los *prompts* como código; probar los *prompts* con otros ejemplos distintos de los que usas para medir |
+| 7 | ★ esencial | [Salida estructurada](structured_output.ipynb) | Un modelo de Pydantic como contrato; JSON y JSON Schema; JSON pedido en el *prompt* frente a un esquema que impone el servidor; lo que garantiza un esquema y lo que no |
+| 8 | ★ esencial | [Comprobar la respuesta del modelo](checking_the_answer.ipynb) | El método `parse`; validar cada respuesta y volver a preguntar con el error; qué pasa cuando una respuesta sigue siendo errónea o el modelo no responde |
+| 9 | ★ esencial | [Probar sin un modelo](testing_without_a_model.ipynb) | El modelo detrás de una interfaz; inyección de dependencias; un sustituto del modelo; pruebas con pytest; elegir el modelo en un solo sitio |
+| 10 | ★ esencial | [Medir un componente con LLM](measuring_an_llm_component.ipynb) | Ejecuciones guardadas con incidencias etiquetadas; salida no válida, exactitud y la matriz de confusión; leer los desacuerdos y encontrar etiquetas erróneas; hasta qué punto son fiables 60 ejemplos |
+| 11 | ★ esencial | [Comparar ejecuciones](comparing_runs.ipynb) | Tiempo y tokens por incidencia; una referencia con reglas de palabras clave; el razonamiento, medido; todas las ejecuciones en una tabla |
+| | ★ esencial | [Configuración y secretos](../setup/settings_and_secrets.md), una nota de preparación | Variables de entorno, archivos `.env`, claves fuera de Git, configuración tipada: cómo elige un programa su modelo sin editar su código |
+| | ★ esencial | [Un chatbot con salvaguardas, con un modelo local o remoto](https://github.com/avidaldo/ai-chat-guardrails), un ejemplo completo: niveles 0–2 | Límites de uso, guardas de entrada y salida y un modelo como juez alrededor de un modelo conversacional, cada uno una capa que puedes activar y desactivar, con pruebas que no necesitan modelo |
+| | profundización | [El mismo ejemplo completo](https://github.com/avidaldo/ai-chat-guardrails): nivel 3 | Una guarda semántica, que encuentra peticiones bloqueadas por su significado, con embeddings y una base de datos vectorial |
 
-### Finding the right text
+### Encontrar el texto adecuado
 
-| # | Tier | Item | Content |
+| # | Nivel | Elemento | Contenido |
 | --- | --- | --- | --- |
-| 12 | ★ core | [Finding the right text: keyword search](keyword_search.ipynb) | Why a model needs your documents; BM25 by intuition, with the `bm25s` library; the hit rate at k; where keyword search fails; stop words; why a high score is not an answer; the reader and the search together |
-| | project | [Regulations assistant](https://github.com/avidaldo/fp-regulations-assistant), the project of PIA: steps 1–4 | Its reader on students' messages, after asking the model alone; prompt injection, on the attempts its inbox contains; keyword search over the norms; and the reader measured on labelled messages. Its steps and their weeks are in its [work plan](https://github.com/avidaldo/fp-regulations-assistant/blob/main/WORK_PLAN.md) |
+| 12 | ★ esencial | [Encontrar el texto adecuado: búsqueda por palabras clave](keyword_search.ipynb) | Por qué un modelo necesita tus documentos; BM25 de forma intuitiva, con la biblioteca `bm25s`; la tasa de aciertos en k; dónde falla la búsqueda por palabras clave; palabras vacías; por qué una puntuación alta no es una respuesta; el lector y la búsqueda juntos |
+| | proyecto | [Asistente de normativa](https://github.com/avidaldo/fp-regulations-assistant), el proyecto de PIA: pasos 1–4 | Su lector aplicado a los mensajes de los estudiantes, después de preguntar solo al modelo; la inyección de *prompts*, con los intentos que contiene su bandeja de entrada; búsqueda por palabras clave sobre las normas; y el lector medido con mensajes etiquetados. Sus pasos y sus semanas están en su [plan de trabajo](https://github.com/avidaldo/fp-regulations-assistant/blob/main/WORK_PLAN.md) |
 
-## References
+## Referencias
 
-- Ollama: [the OpenAI-compatible API](https://docs.ollama.com/api/openai-compatibility), [structured outputs](https://docs.ollama.com/capabilities/structured-outputs) and [its Python library](https://github.com/ollama/ollama-python)
-- [The `openai` Python library](https://github.com/openai/openai-python)
-- Gemini: [its OpenAI-compatible endpoint](https://aistudio.google.com/docs/openai), [the Interactions API](https://aistudio.google.com/docs/interactions-overview) and [the Google Gen AI SDK for Python](https://github.com/googleapis/python-genai)
-- Pydantic: [models](https://docs.pydantic.dev/latest/concepts/models/) and [JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/)
+- Ollama: [la API compatible con OpenAI](https://docs.ollama.com/api/openai-compatibility), [salidas estructuradas](https://docs.ollama.com/capabilities/structured-outputs) y [su biblioteca de Python](https://github.com/ollama/ollama-python)
+- [La biblioteca de Python `openai`](https://github.com/openai/openai-python)
+- Gemini: [su endpoint compatible con OpenAI](https://aistudio.google.com/docs/openai), [la Interactions API](https://aistudio.google.com/docs/interactions-overview) y [el Google Gen AI SDK para Python](https://github.com/googleapis/python-genai)
+- Pydantic: [modelos](https://docs.pydantic.dev/latest/concepts/models/) y [JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/)
 - [Understanding JSON Schema](https://json-schema.org/understanding-json-schema)
 - [bm25s](https://github.com/xhluca/bm25s)

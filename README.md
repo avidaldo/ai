@@ -1,96 +1,100 @@
-# Artificial Intelligence 2026/27
+# Inteligencia Artificial 2026/27
 
-Materials for two modules of the specialisation course in Artificial Intelligence and Big Data, taught together as one path:
+Materiales de dos módulos del curso de especialización en Inteligencia Artificial y Big Data, impartidos juntos como un solo itinerario:
 
-- **SAA · Machine Learning Systems**: how models learn from data, how they are trained, and how to tell whether they really work.
-- **PIA · AI Programming**: building software with AI: Python and its tooling, language models, retrieval, agents, deployment and automation.
+- **SAA · Sistemas de Aprendizaje Automático**: cómo aprenden los modelos a partir de los datos, cómo se entrenan y cómo saber si funcionan de verdad.
+- **PIA · Programación de Inteligencia Artificial**: construir software con IA: Python y sus herramientas, modelos de lenguaje, recuperación de información, agentes, despliegue y automatización.
 
-A [Spanish translation](https://github.com/NainIglesias/ai/tree/traduccion-es) is maintained by [NainIglesias](https://github.com/NainIglesias).
+[NainIglesias](https://github.com/NainIglesias) mantiene una [traducción al español](https://github.com/NainIglesias/ai/tree/traduccion-es).
 
-## Roadmap
+<a id="roadmap"></a>
 
-The year in fifteen stages. The chart and the table's last column estimate when the group works on each one: follow those dates rather than the stage numbers, since stages of the two modules overlap. **The dates are estimates, not deadlines.** Only the exams are fixed: the other dates move with how the group progresses, each week's work is presented in the weekly session and in the forum post after it, and every change is made on this page. Materials are usually published well before they are needed, and you can always go ahead. If an exercise takes you longer, as numpy-mnist may if you are new to programming, finish it with your AI coding assistant, make sure you understand every line it writes, and move on with the group: the next stage doesn't wait.
+## Hoja de ruta
 
-Each stage belongs to one module: if you take only one, follow its rows, plus two of the other's. PIA's stage 6 needs SAA's note [Language models from the outside](saa/concepts/background/language_models.md) (standard), from stage 2, and PIA's stage 11 needs SAA's stage 10.
+El curso en quince etapas. El gráfico y la última columna de la tabla estiman cuándo trabaja el grupo en cada una: sigue esas fechas en lugar de los números de etapa, ya que las etapas de los dos módulos se solapan. **Las fechas son estimaciones, no plazos.** Solo los exámenes son fijos: las demás fechas se mueven según avanza el grupo, el trabajo de cada semana se presenta en la sesión semanal y en la publicación del foro posterior, y cada cambio se hace en esta página. Los materiales se suelen publicar mucho antes de que se necesiten, y siempre puedes adelantarte. Si un ejercicio te lleva más tiempo, como puede pasar con numpy-mnist si eres nuevo en la programación, termínalo con tu asistente de programación con IA, asegúrate de entender cada línea que escribe y sigue con el grupo: la siguiente etapa no espera.
 
-**Each stage links its topic: a README with the stage's path, to work through in order.** The path marks the tier of each item. **Core** items (★) are the key ideas, the ones the materials emphasise; **standard** items, unmarked, are the rest of the path. Core and standard items are both the course: any of them can come up in the exams, in the quiz or in the practical part. **Complementary** items are optional and never assessed: **support** reinforces the basics, and a **deep dive** goes further. Items marked *(coming)* are being written, and are linked when they are ready.
+Cada etapa pertenece a un módulo: si solo cursas uno, sigue sus filas, más dos del otro. La etapa 6 de PIA necesita la nota de SAA [Los modelos de lenguaje desde fuera](saa/concepts/background/language_models.md) (estándar), de la etapa 2, y la etapa 11 de PIA necesita la etapa 10 de SAA.
+
+**Cada etapa enlaza su tema: un README con el itinerario de la etapa, para recorrerlo en orden.** El itinerario marca el nivel de cada elemento. Los elementos **esenciales** (★) son las ideas clave, las que destacan los materiales; los elementos **estándar**, sin marca, son el resto del itinerario. Los elementos esenciales y estándar son ambos el curso: cualquiera de ellos puede entrar en los exámenes, en el cuestionario o en la parte práctica. Los elementos **complementarios** son opcionales y nunca se evalúan: el **apoyo** refuerza lo básico, y una **profundización** va más allá. Los elementos marcados *(próximamente)* se están escribiendo, y se enlazan cuando están listos.
   
 <table>
 <thead>
-<tr><th colspan="4" align="left">🟦 SAA · Machine Learning Systems &emsp; 🟧 PIA · AI Programming</th></tr>
+<tr><th colspan="4" align="left">🟦 SAA · Sistemas de Aprendizaje Automático &emsp; 🟧 PIA · Programación de Inteligencia Artificial</th></tr>
 <tr>
-    <th align="right">#</th><th align="left">Stage</th><th align="left">Topic</th><th align="left">Estimated dates</th>
+    <th align="right">#</th><th align="left">Etapa</th><th align="left">Tema</th><th align="left">Fechas estimadas</th>
 </tr>
 </thead>
 <tbody>
 
 <tr><th colspan="4"></th></tr>
-<tr><th colspan="4" align="left">Term 1</th></tr>
+<tr><th colspan="4" align="left">Primer trimestre</th></tr>
 <tr><th colspan="4"></th></tr>
-<tr><td align="right">1</td><td>🟧 Getting started</td><td><a href="pia/setup/README.md">Setting up</a>: your tools, your fork of numpy-mnist, and your GitHub username in the aula virtual</td><td nowrap>14–25 Oct</td></tr>
-<tr><td align="right">2</td><td>🟦 What AI and machine learning are</td><td><a href="saa/concepts/README.md">The map of the year</a>: each family of models, seen from the outside</td><td nowrap>19–25 Oct</td></tr>
-<tr><td align="right">3</td><td>🟧 Python for AI</td><td><a href="pia/setup/README.md#python-for-ai">Why Python rules AI</a>, although it is slow</td><td nowrap>19 Oct – 1 Nov</td></tr>
-<tr><td align="right">4</td><td>🟧 Working with data</td><td><a href="pia/python-data-essentials/README.md">Python data essentials</a>: NumPy for arrays and pandas for tables</td><td nowrap>26 Oct – 6 Dec</td></tr>
-<tr><td align="right">5</td><td>🟦 Supervised learning</td><td><a href="saa/supervised-learning/README.md">Supervised learning</a>: regression, classification, and how to tell whether a model really works; <a href="saa/data-preparation/README.md">Data preparation</a> after its part 3; the property-valuation project alongside, until Christmas; part 4, classification, 25–31 Jan</td><td nowrap>9 Nov – 31 Jan</td></tr>
-<tr><td align="right">6</td><td>🟧 Building with language models</td><td><a href="pia/llm-apps/README.md">Building with language models</a>: local and remote models, prompts, structured output, testing and measuring a component that uses a model</td><td nowrap>7 Dec – 17 Jan</td></tr>
-<tr><td></td><td colspan="2"><em>Christmas</em></td><td nowrap><em>22 Dec – 7 Jan</em></td></tr>
-<tr><td align="right">7</td><td>🟧 Serving models</td><td>A model behind a web API and a demo, in a container, deployed <em>(coming)</em></td><td nowrap>18–31 Jan</td></tr>
+<tr><td align="right">1</td><td>🟧 Primeros pasos</td><td><a href="pia/setup/README.md">Preparación del entorno</a>: tus herramientas, tu fork de numpy-mnist y tu nombre de usuario de GitHub en el aula virtual</td><td nowrap>14–25 oct</td></tr>
+<tr><td align="right">2</td><td>🟦 Qué son la IA y el aprendizaje automático</td><td><a href="saa/concepts/README.md">El mapa del curso</a>: cada familia de modelos, vista desde fuera</td><td nowrap>19–25 oct</td></tr>
+<tr><td align="right">3</td><td>🟧 Python para IA</td><td><a href="pia/setup/README.md#python-for-ai">Por qué Python domina la IA</a>, aunque sea lento</td><td nowrap>19 oct – 1 nov</td></tr>
+<tr><td align="right">4</td><td>🟧 Trabajar con datos</td><td><a href="pia/python-data-essentials/README.md">Python para datos: lo esencial</a>: NumPy para arrays y pandas para tablas</td><td nowrap>26 oct – 6 dic</td></tr>
+<tr><td align="right">5</td><td>🟦 Aprendizaje supervisado</td><td><a href="saa/supervised-learning/README.md">Aprendizaje supervisado</a>: regresión, clasificación y cómo saber si un modelo funciona de verdad; <a href="saa/data-preparation/README.md">Preparación de datos</a> después de su parte 3; el proyecto de valoración de inmuebles en paralelo, hasta Navidad; parte 4, clasificación, 25–31 ene</td><td nowrap>9 nov – 31 ene</td></tr>
+<tr><td align="right">6</td><td>🟧 Construir con modelos de lenguaje</td><td><a href="pia/llm-apps/README.md">Construir con modelos de lenguaje</a>: modelos locales y remotos, prompts, salida estructurada, probar y medir un componente que usa un modelo</td><td nowrap>7 dic – 17 ene</td></tr>
+<tr><td></td><td colspan="2"><em>Navidad</em></td><td nowrap><em>22 dic – 7 ene</em></td></tr>
+<tr><td align="right">7</td><td>🟧 Servir modelos</td><td>Un modelo detrás de una API web y una demo, en un contenedor, desplegado <em>(próximamente)</em></td><td nowrap>18–31 ene</td></tr>
 <tr><th colspan="4"></th></tr>
-<tr><td></td><td><b>February exams</b></td><td>Term 1 (stages 1–7)</td><td nowrap>🟦 SAA <b>Tue 2 Feb</b><br>🟧 PIA <b>Thu 4 Feb</b></td></tr>
+<tr><td></td><td><b>Exámenes de febrero</b></td><td>Primer trimestre (etapas 1–7)</td><td nowrap>🟦 SAA <b>mar 2 feb</b><br>🟧 PIA <b>jue 4 feb</b></td></tr>
 
 <tr><th colspan="4"></th></tr>
-<tr><th colspan="4" align="left">Term 2</th></tr>
+<tr><th colspan="4" align="left">Segundo trimestre</th></tr>
 <tr><th colspan="4"></th></tr>
-<tr><td align="right">8</td><td>🟦 Neural networks</td><td>How a network learns, networks for tables, convolutional networks, reusing a pretrained network <em>(coming)</em></td><td nowrap>1–28 Feb</td></tr>
-<tr><td align="right">9</td><td>🟧 Agents and MCP</td><td>Tool calling, agents that use tools safely, and MCP, a standard way to connect models to tools <em>(coming)</em></td><td nowrap>1 Feb – 21 Mar</td></tr>
-<tr><td align="right">10</td><td>🟦 How language models work</td><td>From words as counts to embeddings, attention and transformers <em>(coming)</em></td><td nowrap>15 Mar – 4 Apr</td></tr>
-<tr><td></td><td colspan="2"><em>Easter</em></td><td nowrap><em>22–29 Mar</em></td></tr>
-<tr><td align="right">11</td><td>🟧 Retrieval-augmented generation (RAG)</td><td>A model's answers grounded in your own documents, citing their sources <em>(coming)</em></td><td nowrap>30 Mar – 18 Apr</td></tr>
-<tr><td align="right">12</td><td>🟧 Automation and business</td><td>AI systems that run on their own, and whether they are worth it <em>(coming)</em></td><td nowrap>19 Apr – 2 May</td></tr>
-<tr><td align="right">13</td><td>🟦 Unsupervised learning</td><td>Clustering, dimensionality reduction and anomaly detection <em>(coming)</em></td><td nowrap>26 Apr – 16 May</td></tr>
-<tr><td align="right">14</td><td>🟧 Vision and voice with pretrained models</td><td><a href="https://github.com/avidaldo/computer-vision">Computer vision</a>: OpenCV, YOLO, CLIP embeddings and a face-authentication app. Voice: speech to text and text to speech <em>(coming)</em></td><td nowrap>10–23 May</td></tr>
-<tr><td align="right">15</td><td>🟦 Reinforcement learning</td><td><a href="saa/reinforcement-learning/README.md">Learning from rewards</a>: agents, environments and Q-learning</td><td nowrap>10–23 May</td></tr>
+<tr><td align="right">8</td><td>🟦 Redes neuronales</td><td>Cómo aprende una red, redes para tablas, redes convolucionales, reutilizar una red preentrenada <em>(próximamente)</em></td><td nowrap>1–28 feb</td></tr>
+<tr><td align="right">9</td><td>🟧 Agentes y MCP</td><td>Llamadas a herramientas, agentes que usan herramientas de forma segura y MCP, una forma estándar de conectar modelos con herramientas <em>(próximamente)</em></td><td nowrap>1 feb – 21 mar</td></tr>
+<tr><td align="right">10</td><td>🟦 Cómo funcionan los modelos de lenguaje</td><td>De las palabras como recuentos a los embeddings, la atención y los transformers <em>(próximamente)</em></td><td nowrap>15 mar – 4 abr</td></tr>
+<tr><td></td><td colspan="2"><em>Semana Santa</em></td><td nowrap><em>22–29 mar</em></td></tr>
+<tr><td align="right">11</td><td>🟧 Generación aumentada por recuperación (RAG)</td><td>Respuestas de un modelo basadas en tus propios documentos, citando sus fuentes <em>(próximamente)</em></td><td nowrap>30 mar – 18 abr</td></tr>
+<tr><td align="right">12</td><td>🟧 Automatización y empresa</td><td>Sistemas de IA que funcionan por su cuenta, y si merecen la pena <em>(próximamente)</em></td><td nowrap>19 abr – 2 may</td></tr>
+<tr><td align="right">13</td><td>🟦 Aprendizaje no supervisado</td><td>Agrupamiento, reducción de dimensionalidad y detección de anomalías <em>(próximamente)</em></td><td nowrap>26 abr – 16 may</td></tr>
+<tr><td align="right">14</td><td>🟧 Visión y voz con modelos preentrenados</td><td><a href="https://github.com/avidaldo/computer-vision">Visión por computador</a>: OpenCV, YOLO, embeddings de CLIP y una aplicación de autenticación facial. Voz: de voz a texto y de texto a voz <em>(próximamente)</em></td><td nowrap>10–23 may</td></tr>
+<tr><td align="right">15</td><td>🟦 Aprendizaje por refuerzo</td><td><a href="saa/reinforcement-learning/README.md">Aprender de recompensas</a>: agentes, entornos y Q-learning</td><td nowrap>10–23 may</td></tr>
 <tr><th colspan="4"></th></tr>
-<tr><td></td><td><b>May exams</b></td><td>The whole year (stages 1–15)</td><td nowrap>🟦 SAA <b>Mon 24 May</b><br>🟧 PIA <b>Wed 26 May</b></td></tr>
+<tr><td></td><td><b>Exámenes de mayo</b></td><td>Todo el curso (etapas 1–15)</td><td nowrap>🟦 SAA <b>lun 24 may</b><br>🟧 PIA <b>mié 26 may</b></td></tr>
 <tr><th colspan="4"></th></tr>
-<tr><td></td><td><b>June exams</b></td><td>The whole year (stages 1–15)</td><td nowrap>🟦 SAA <b>Thu 10 Jun</b><br>🟧 PIA <b>Mon 14 Jun</b></td></tr>
+<tr><td></td><td><b>Exámenes de junio</b></td><td>Todo el curso (etapas 1–15)</td><td nowrap>🟦 SAA <b>jue 10 jun</b><br>🟧 PIA <b>lun 14 jun</b></td></tr>
 </tbody>
 </table>
   
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="course/roadmap-dark.svg">
-  <img alt="The year at a glance: the stages of SAA and PIA from October to June, with the holidays and the exams" src="course/roadmap.svg">
+  <img alt="El curso de un vistazo: las etapas de SAA y PIA de octubre a junio, con las vacaciones y los exámenes" src="course/roadmap.svg">
 </picture>
 
-## How to work
+## Cómo trabajar
 
-1. **Follow the [roadmap](#roadmap)** by its estimated dates, from stage 1, which sets up your tools. Each stage has a topic: open its README and work through its path in order. Run `git pull` to get each topic as it is published.
-2. **Plan about 10 hours a week** for both modules, the weekly session included; they alternate in blocks.
-3. **Practise.** Reading and running is not enough: build the projects below, and try the practice tasks that some topics and worked examples suggest. Practice is never graded, and it is the best preparation for the exams.
+1. **Sigue la [hoja de ruta](#roadmap)** según sus fechas estimadas, desde la etapa 1, que prepara tus herramientas. Cada etapa tiene un tema: abre su README y recorre su itinerario en orden. Ejecuta `git pull` para obtener cada tema a medida que se publica.
+2. **Calcula unas 10 horas a la semana** para los dos módulos, incluida la sesión semanal; se alternan por bloques.
+3. **Practica.** Leer y ejecutar no basta: construye los proyectos de abajo, y prueba las tareas prácticas que proponen algunos temas y ejemplos completos. La práctica nunca se califica, y es la mejor preparación para los exámenes.
 
-## The projects
+<a id="the-projects"></a>
 
-Public repositories that you fork and build on through the year, step by step. More may be added as the year goes.
+## Los proyectos
 
-| Project | Module | What you build | Starts |
+Repositorios públicos de los que haces un fork y sobre los que construyes durante el curso, paso a paso. Puede que se añadan más a lo largo del curso.
+
+| Proyecto | Módulo | Qué construyes | Empieza |
 | --- | --- | --- | --- |
-| [numpy-mnist](https://github.com/avidaldo/numpy-mnist) | PIA | Images as NumPy arrays, with Git, tests and continuous integration. Keep your solutions: they come back later in the year | Fork it in stage 1, and solve its exercises in stage 4 |
-| [Regulations assistant](https://github.com/avidaldo/fp-regulations-assistant) | PIA | An assistant that helps a teacher answer students' questions about vocational-training regulations, citing the articles in force | 14 Dec, in stage 6, after notebook 9 of [Building with language models](pia/llm-apps/README.md#path). Its steps and their weeks: its [work plan](https://github.com/avidaldo/fp-regulations-assistant/blob/main/WORK_PLAN.md) |
-| [Property valuation](https://github.com/avidaldo/idealista18-avm) | SAA | An estimate of the price of a home from real listings, and of how far each estimate can be trusted | 23 Nov, in stage 5, after notebook 4 of [Supervised learning](saa/supervised-learning/README.md#part-1--regression-end-to-end). Its steps and their weeks: its [work plan](https://github.com/avidaldo/idealista18-avm/blob/main/WORK_PLAN.md) |
+| [numpy-mnist](https://github.com/avidaldo/numpy-mnist) | PIA | Imágenes como arrays de NumPy, con Git, pruebas e integración continua. Guarda tus soluciones: vuelven más adelante en el curso | Haz el fork en la etapa 1, y resuelve sus ejercicios en la etapa 4 |
+| [Asistente de normativa](https://github.com/avidaldo/fp-regulations-assistant) | PIA | Un asistente que ayuda a un profesor a responder las preguntas de los estudiantes sobre la normativa de formación profesional, citando los artículos vigentes | 14 dic, en la etapa 6, después del notebook 9 de [Construir con modelos de lenguaje](pia/llm-apps/README.md#path). Sus pasos y sus semanas: su [plan de trabajo](https://github.com/avidaldo/fp-regulations-assistant/blob/main/WORK_PLAN.md) |
+| [Valoración de inmuebles](https://github.com/avidaldo/idealista18-avm) | SAA | Una estimación del precio de una vivienda a partir de anuncios reales, y de hasta qué punto es fiable cada estimación | 23 nov, en la etapa 5, después del notebook 4 de [Aprendizaje supervisado](saa/supervised-learning/README.md#part-1--regression-end-to-end). Sus pasos y sus semanas: su [plan de trabajo](https://github.com/avidaldo/idealista18-avm/blob/main/WORK_PLAN.md) |
 
-The two larger projects are built by the whole group, one step at a time:
+Los dos proyectos más grandes los construye todo el grupo, un paso cada vez:
 
-- **Each step has a week.** Each project lists its steps and their weeks in its work plan ([property valuation](https://github.com/avidaldo/idealista18-avm/blob/main/WORK_PLAN.md), [regulations assistant](https://github.com/avidaldo/fp-regulations-assistant/blob/main/WORK_PLAN.md)), where each step's instructions appear when it opens, with the check that shows it is done; the weekly forum post announces it. Ask your questions in the forum or in the weekly session.
-- **Work in your fork, on a branch for each step.** If you want feedback, open a pull request from that branch with only that step's work, saying in its description which step it answers and what you are unsure of ([how](pia/setup/git_github.md#contributing-with-a-pull-request)). Translations, notes and other files of your own stay in your fork. A pull request is your submission: it is voluntary, it receives feedback and is never graded, though once accepted it counts as a contribution.
-- **The teacher's solution comes with the next step**, with the good pull requests merged into it or instead of it. Bring it into your fork before you start the next step ([how](pia/setup/git_github.md#keeping-your-fork-up-to-date)).
+- **Cada paso tiene una semana.** Cada proyecto lista sus pasos y sus semanas en su plan de trabajo ([valoración de inmuebles](https://github.com/avidaldo/idealista18-avm/blob/main/WORK_PLAN.md), [asistente de normativa](https://github.com/avidaldo/fp-regulations-assistant/blob/main/WORK_PLAN.md)), donde aparecen las instrucciones de cada paso cuando se abre, con la comprobación que muestra que está hecho; la publicación semanal del foro lo anuncia. Haz tus preguntas en el foro o en la sesión semanal.
+- **Trabaja en tu fork, en una rama para cada paso.** Si quieres comentarios, abre una pull request desde esa rama solo con el trabajo de ese paso, diciendo en su descripción a qué paso responde y de qué no estás seguro ([cómo](pia/setup/git_github.md#contributing-with-a-pull-request)). Las traducciones, notas y otros archivos propios se quedan en tu fork. Una pull request es tu entrega: es voluntaria, recibe comentarios y nunca se califica, aunque una vez aceptada cuenta como contribución.
+- **La solución del profesor llega con el siguiente paso**, con las buenas pull requests fusionadas en ella o en su lugar. Tráela a tu fork antes de empezar el siguiente paso ([cómo](pia/setup/git_github.md#keeping-your-fork-up-to-date)).
 
-The practical part of each exam works on these repositories.
+La parte práctica de cada examen trabaja sobre estos repositorios.
 
-## Exams and your grade
+## Los exámenes y tu nota
 
-Each module is graded on its own, from in-person exams. February covers term 1: it is a compulsory rehearsal, and it can raise your grade, never lower it. May covers the whole year and gives your grade, and June is a second chance. Each exam has a quiz and a practical part on the projects. Accepted contributions can add up to 2 points to a module you have passed. Dates and rules: [How you are assessed](course/assessment.md).
+Cada módulo se califica por separado, con exámenes presenciales. Febrero cubre el primer trimestre: es un ensayo obligatorio, y puede subir tu nota, nunca bajarla. Mayo cubre todo el curso y da tu nota, y junio es una segunda oportunidad. Cada examen tiene un cuestionario y una parte práctica sobre los proyectos. Las contribuciones aceptadas pueden sumar hasta 2 puntos a un módulo aprobado. Fechas y normas: [Cómo se te evalúa](course/assessment.md).
 
-## Improving the materials
+## Mejorar los materiales
 
-If you find an error or something unclear, open an issue; if you can fix it, send a pull request. How, and how contributions count: [Improving the course materials](CONTRIBUTING.md).
+Si encuentras un error o algo poco claro, abre una issue; si puedes arreglarlo, envía una pull request. Cómo, y cómo cuentan las contribuciones: [Mejorar los materiales del curso](CONTRIBUTING.md).

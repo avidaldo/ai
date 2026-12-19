@@ -1,31 +1,33 @@
-# Setting Up, and Why Python
+# Preparación del entorno, y por qué Python
 
-The tools of the whole year, and why AI is programmed in Python.
+Las herramientas de todo el curso, y por qué la IA se programa en Python.
 
-## Path
+## Itinerario
 
-### Getting started
+### Primeros pasos
 
-| # | Tier | Item | Content |
+| # | Nivel | Elemento | Contenido |
 | --- | --- | --- | --- |
-| 1 | ★ core | [Essential tools for AI programming](setup.md) | Your first week, step by step; Python, editors, AI coding assistants, Jupyter, virtual environments |
-| 2 | ★ core | [Git and GitHub: from commits to pull requests](git_github.md) | Commits, `.gitignore`, branches, forks, issues, pull requests, keeping a fork up to date, tags |
-| 3 | ★ core | [uv: Python projects, environments and packages](uv_tutorial.md), or its alternative, [conda](conda_tutorial.md) | Installing a repository's dependencies, running code in its environment, projects of your own |
-| 4 | standard | [Dependency and virtual environment management in Python](py_dependencies.md) | How pip, venv, conda, Poetry and uv relate, and which to choose |
-| 5 | ★ core | [Working with an AI coding assistant](ai_assisted_development.md) | The loop of asking, reading and running; agents; project instructions in `AGENTS.md`; what never to paste |
-| | deep dive | [A specs-driven Copilot workflow in VS Code](https://github.com/avidaldo/tutorial-SSD-customizations-VSCode/blob/main/tutorial.md) | Instructions, skills and agents, hooks and MCP, in four parts |
-| | deep dive | [Copilot customizations: a reference repository](https://github.com/avidaldo/vccode-customizations-AI-intro) | Working examples of each kind of customization |
+| 1 | ★ esencial | [Herramientas esenciales para programar IA](setup.md) | Tu primera semana, paso a paso; Python, editores, asistentes de programación con IA, Jupyter, entornos virtuales |
+| 2 | ★ esencial | [Git y GitHub: de los commits a las pull requests](git_github.md) | Commits, `.gitignore`, ramas, forks, issues, pull requests, mantener un fork al día, etiquetas |
+| 3 | ★ esencial | [uv: proyectos, entornos y paquetes de Python](uv_tutorial.md), o su alternativa, [conda](conda_tutorial.md) | Instalar las dependencias de un repositorio, ejecutar código en su entorno, proyectos propios |
+| 4 | estándar | [Gestión de dependencias y entornos virtuales en Python](py_dependencies.md) | Cómo se relacionan pip, venv, conda, Poetry y uv, y cuál elegir |
+| 5 | ★ esencial | [Trabajar con un asistente de programación con IA](ai_assisted_development.md) | El ciclo de preguntar, leer y ejecutar; agentes; instrucciones del proyecto en `AGENTS.md`; lo que nunca hay que pegar |
+| | profundización | [Un flujo de trabajo con Copilot guiado por especificaciones en VS Code](https://github.com/avidaldo/tutorial-SSD-customizations-VSCode/blob/main/tutorial.md) | Instrucciones, skills y agentes, hooks y MCP, en cuatro partes |
+| | profundización | [Personalizaciones de Copilot: un repositorio de referencia](https://github.com/avidaldo/vccode-customizations-AI-intro) | Ejemplos funcionales de cada tipo de personalización |
 
-### Python for AI
+<a id="python-for-ai"></a>
 
-| # | Tier | Item | Content |
+### Python para IA
+
+| # | Nivel | Elemento | Contenido |
 | --- | --- | --- | --- |
-| 6 | ★ core | [Why Python rules AI](why_python.md) | Python describes, compiled code computes: one matrix multiplication from a Python loop to a GPU |
-| | support | [Tic-tac-toe](https://github.com/avidaldo/python-tic-tac-toe) | Python from the basics to classes, one game at a time, for those who need more practice with the language itself; its second part, minimax, is a classic game-playing algorithm |
-| | deep dive | [compare-python-c-efficiency](https://github.com/avidaldo/compare-python-c-efficiency) | Measure it yourself: the same multiplication in Python, C, NumPy and CUDA |
+| 6 | ★ esencial | [Por qué Python domina la IA](why_python.md) | Python describe, el código compilado calcula: una multiplicación de matrices desde un bucle de Python hasta una GPU |
+| | apoyo | [Tres en raya](https://github.com/avidaldo/python-tic-tac-toe) | Python desde lo básico hasta las clases, una partida cada vez, para quien necesite más práctica con el propio lenguaje; su segunda parte, minimax, es un algoritmo clásico para juegos |
+| | profundización | [compare-python-c-efficiency](https://github.com/avidaldo/compare-python-c-efficiency) | Mídelo tú mismo: la misma multiplicación en Python, C, NumPy y CUDA |
 
-### Settings for your programs
+### Configuración de tus programas
 
-| # | Tier | Item | Content |
+| # | Nivel | Elemento | Contenido |
 | --- | --- | --- | --- |
-| 7 | ★ core | [Settings and secrets](settings_and_secrets.md) | Environment variables, `.env` files, keys out of Git, typed settings with `pydantic-settings`. Read with [Building with language models](../llm-apps/README.md), where a program first needs a key |
+| 7 | ★ esencial | [Configuración y secretos](settings_and_secrets.md) | Variables de entorno, archivos `.env`, claves fuera de Git, configuración tipada con `pydantic-settings`. Para leer con [Construir con modelos de lenguaje](../llm-apps/README.md), donde un programa necesita por primera vez una clave |
