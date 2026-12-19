@@ -1,15 +1,15 @@
-# Settings and Secrets
+# Configuración y secretos
 
-A program often needs values that are not part of its code: the address of a server, the name of a model, a password, an API key. They change from one computer to another while the code stays the same, and a secret must never be in the code, because code is shared, copied and committed to Git. Programs read them from **environment variables**, and during development usually from a file named `.env`.
+Un programa a menudo necesita valores que no forman parte de su código: la dirección de un servidor, el nombre de un modelo, una contraseña, una clave de API. Cambian de un ordenador a otro mientras el código sigue igual, y un secreto nunca debe estar en el código, porque el código se comparte, se copia y se sube a Git. Los programas los leen de **variables de entorno**, y durante el desarrollo normalmente de un archivo llamado `.env`.
 
-## Environment Variables
+## Variables de entorno
 
-Every running program, a **process**, has a set of named text values, its environment. A process receives a copy of the environment of the one that started it: a terminal passes its environment to the commands you run in it, and an editor to the programs it starts. A change a process makes affects only itself and the processes it starts afterwards, never the one that started it.
+Cada programa en ejecución, un **proceso**, tiene un conjunto de valores de texto con nombre, su entorno. Un proceso recibe una copia del entorno del que lo lanzó: un terminal pasa su entorno a los comandos que ejecutas en él, y un editor a los programas que lanza. Un cambio que hace un proceso solo le afecta a él y a los procesos que lanza después, nunca al que lo lanzó.
 
-Setting a variable for one terminal, and reading it back:
+Definir una variable para un terminal, y volver a leerla:
 
 ```bash
-# Linux and macOS (bash, zsh)
+# Linux y macOS (bash, zsh)
 export LLM_MODEL=qwen3.5:2b
 echo $LLM_MODEL
 ```
@@ -20,31 +20,31 @@ $env:LLM_MODEL = "qwen3.5:2b"
 $env:LLM_MODEL
 ```
 
-The variable lasts until that terminal is closed, and only programs started from it see it. In bash, a variable can also be given to a single command: `LLM_MODEL=gemma3:1b python script.py`.
+La variable dura hasta que se cierra ese terminal, y solo la ven los programas lanzados desde él. En bash, una variable también se puede dar a un solo comando: `LLM_MODEL=gemma3:1b python script.py`.
 
-Python reads the environment through `os.environ`, a dictionary of texts:
+Python lee el entorno a través de `os.environ`, un diccionario de textos:
 
 ```python
 import os
 
-model = os.environ.get("LLM_MODEL", "qwen3.5:2b")   # a default when it isn't set
-api_key = os.environ["LLM_API_KEY"]                 # KeyError when it isn't set: for settings with no sensible default
-timeout = int(os.environ.get("LLM_TIMEOUT_SECONDS", "120"))   # every value is a text: convert it
+model = os.environ.get("LLM_MODEL", "qwen3.5:2b")   # un valor por defecto cuando no está definida
+api_key = os.environ["LLM_API_KEY"]                 # KeyError cuando no está definida: para ajustes sin un valor por defecto razonable
+timeout = int(os.environ.get("LLM_TIMEOUT_SECONDS", "120"))   # todos los valores son texto: conviértelos
 ```
 
-A Jupyter kernel is a process too: it receives the environment of the editor that started it, as it was when the editor started. A variable exported later in a terminal doesn't reach it, and neither does restarting the kernel. That is one reason why a file of settings is more convenient during development.
+Un kernel de Jupyter también es un proceso: recibe el entorno del editor que lo lanzó, tal como estaba cuando se abrió el editor. Una variable exportada después en un terminal no le llega, y reiniciar el kernel tampoco lo cambia. Esa es una de las razones por las que un archivo de configuración es más cómodo durante el desarrollo.
 
-## `.env` Files
+## Archivos `.env`
 
-A `.env` file holds one setting per line, and lines that start with `#` are comments:
+Un archivo `.env` contiene un ajuste por línea, y las líneas que empiezan por `#` son comentarios:
 
 ```text
-# The model the notebooks call
+# El modelo al que llaman los notebooks
 LLM_MODEL=qwen3.5:2b
 LLM_API_KEY=your-key
 ```
 
-The library `python-dotenv` copies these settings into `os.environ`, so that the rest of the program reads them as environment variables:
+La biblioteca `python-dotenv` copia estos ajustes en `os.environ`, para que el resto del programa los lea como variables de entorno:
 
 ```python
 from dotenv import find_dotenv, load_dotenv
@@ -53,22 +53,22 @@ load_dotenv()
 find_dotenv() or "no .env found"
 ```
 
-`load_dotenv()` looks for a file named exactly `.env`: in a script, in the script's folder and then in each folder above it; in a notebook, the same from the kernel's working folder, which editors set to the notebook's own. `find_dotenv()` returns the path of the file it finds, and an empty text if there is none. A file that isn't read is usually misnamed (`env`, or `.env.txt` on a Windows that hides file extensions) or in another folder.
+`load_dotenv()` busca un archivo que se llame exactamente `.env`: en un script, en la carpeta del script y después en cada carpeta por encima; en un notebook, lo mismo desde la carpeta de trabajo del kernel, que los editores fijan en la del propio notebook. `find_dotenv()` devuelve la ruta del archivo que encuentra, y un texto vacío si no hay ninguno. Un archivo que no se lee suele tener mal el nombre (`env`, o `.env.txt` en un Windows que oculta las extensiones de archivo) o estar en otra carpeta.
 
-Two behaviours explain most surprises:
+Dos comportamientos explican la mayoría de las sorpresas:
 
-- **The environment wins.** `load_dotenv()` doesn't change a variable that is already set. A variable exported in the terminal, or set by an earlier `load_dotenv()` in the same process, hides the value written in the file.
-- **A change to `.env` needs a restart.** In a notebook, running `load_dotenv()` again doesn't replace the values that the first run set: restart the kernel, so that the new process reads the file from scratch.
+- **El entorno gana.** `load_dotenv()` no cambia una variable que ya está definida. Una variable exportada en el terminal, o definida por un `load_dotenv()` anterior en el mismo proceso, oculta el valor escrito en el archivo.
+- **Un cambio en `.env` requiere reiniciar.** En un notebook, volver a ejecutar `load_dotenv()` no sustituye los valores que definió la primera ejecución: reinicia el kernel, para que el nuevo proceso lea el archivo desde cero.
 
-## Keeping Secrets out of Git
+## Mantener los secretos fuera de Git
 
-`.env` is listed in the repository's `.gitignore`, so that Git never records it. What the repository records instead is an example, often `.env.example`, with every setting the program reads, a comment on each, and placeholders instead of secrets. Whoever clones the repository copies it to `.env` and fills it in.
+`.env` está en el `.gitignore` del repositorio, para que Git nunca lo registre. Lo que registra el repositorio en su lugar es un ejemplo, a menudo `.env.example`, con todos los ajustes que lee el programa, un comentario en cada uno y marcadores en lugar de secretos. Quien clona el repositorio lo copia a `.env` y lo rellena.
 
-A key that reaches a commit, even for a minute, is no longer secret: revoke it at the provider and create a new one. Deleting it in a later commit isn't enough, because the history keeps it, and so does every clone and fork.
+Una clave que llega a un commit, aunque sea un minuto, deja de ser secreta: revócala en el proveedor y crea una nueva. Borrarla en un commit posterior no basta, porque el historial la conserva, y también cada clon y cada fork.
 
-## In Larger Programs
+## En programas más grandes
 
-A program with many settings reads them in one place, checks them and converts them when it starts, so that a missing or wrong value stops it at once with a clear message, instead of failing later in the middle of a task. The library `pydantic-settings` does it with a class whose fields are the settings: it reads each one from an environment variable or from `.env`, and validates and converts it as Pydantic does with any model:
+Un programa con muchos ajustes los lee en un solo sitio, los comprueba y los convierte al arrancar, para que un valor ausente o erróneo lo detenga enseguida con un mensaje claro, en lugar de fallar más tarde en mitad de una tarea. La biblioteca `pydantic-settings` lo hace con una clase cuyos campos son los ajustes: lee cada uno de una variable de entorno o de `.env`, y lo valida y convierte como hace Pydantic con cualquier modelo:
 
 ```python
 from pydantic import Field, SecretStr
@@ -87,19 +87,19 @@ class Settings(BaseSettings):
 settings = Settings()
 ```
 
-- Each field is read from the variable named after it with the prefix, in capitals or not: `model` from `LLM_MODEL`, `api_key` from `LLM_API_KEY`. The prefix keeps the program's variables apart from those of other programs in the same environment.
-- A field with a default is optional. One without, `api_key` here, is required: when it isn't set, `Settings()` raises a `ValidationError` that names it.
-- Every value arrives as text and is converted to the field's type: `LLM_TIMEOUT_SECONDS=30` becomes the number 30.0, while `LLM_TIMEOUT_SECONDS=soon`, or `0`, which `gt=0` rejects, stops the program at `Settings()`, with a message that names the setting and the value.
-- `SecretStr` keeps the key out of what is printed or logged: printing it, or the whole `settings`, shows `**********`, and `settings.api_key.get_secret_value()` returns the text, where the client needs it.
-- The order is the one of `load_dotenv`: an environment variable wins over `.env`, and `.env` over the default. Values passed to the class, as in `Settings(model="gemma3:1b")`, win over all of them, which is how a test sets the values it needs. `extra="ignore"` lets `.env` hold settings that other parts of the program read.
-- `env_file=".env"` is relative to the folder the program runs from. A program that can be started from anywhere anchors it to its own folder, with `Path(__file__).parent / ".env"`.
+- Cada campo se lee de la variable que se llama como él con el prefijo, en mayúsculas o no: `model` de `LLM_MODEL`, `api_key` de `LLM_API_KEY`. El prefijo separa las variables del programa de las de otros programas en el mismo entorno.
+- Un campo con valor por defecto es opcional. Uno sin él, aquí `api_key`, es obligatorio: cuando no está definido, `Settings()` lanza un `ValidationError` que lo nombra.
+- Todos los valores llegan como texto y se convierten al tipo del campo: `LLM_TIMEOUT_SECONDS=30` se convierte en el número 30.0, mientras que `LLM_TIMEOUT_SECONDS=soon`, o `0`, que `gt=0` rechaza, detiene el programa en `Settings()`, con un mensaje que nombra el ajuste y el valor.
+- `SecretStr` mantiene la clave fuera de lo que se imprime o se registra: imprimirla, o imprimir todo `settings`, muestra `**********`, y `settings.api_key.get_secret_value()` devuelve el texto, donde lo necesita el cliente.
+- El orden es el de `load_dotenv`: una variable de entorno gana a `.env`, y `.env` al valor por defecto. Los valores pasados a la clase, como en `Settings(model="gemma3:1b")`, ganan a todos ellos, que es como una prueba fija los valores que necesita. `extra="ignore"` permite que `.env` contenga ajustes que leen otras partes del programa.
+- `env_file=".env"` es relativo a la carpeta desde la que se ejecuta el programa. Un programa que se puede lanzar desde cualquier sitio lo ancla a su propia carpeta, con `Path(__file__).parent / ".env"`.
 
-The rest of the program receives `settings`, or the objects built from it, and never reads the environment itself: a change of model, of server or of key is a change of settings, not of code. The worked example [ai-chat-guardrails](https://github.com/avidaldo/ai-chat-guardrails) reads its settings this way, in `chatbot/config.py`.
+El resto del programa recibe `settings`, o los objetos construidos a partir de él, y nunca lee el entorno por su cuenta: un cambio de modelo, de servidor o de clave es un cambio de configuración, no de código. El ejemplo completo [ai-chat-guardrails](https://github.com/avidaldo/ai-chat-guardrails) lee su configuración así, en `chatbot/config.py`.
 
-Containers and hosting platforms hand settings to a program the same way, as environment variables: `docker run --env-file .env image` passes the settings of a `.env` file to a container, and a platform's page of secrets passes each one as a variable. A program that reads its settings from the environment runs unchanged on a laptop, in a container and on a server.
+Los contenedores y las plataformas de alojamiento pasan la configuración a un programa de la misma forma, como variables de entorno: `docker run --env-file .env image` pasa los ajustes de un archivo `.env` a un contenedor, y la página de secretos de una plataforma pasa cada uno como una variable. Un programa que lee su configuración del entorno funciona sin cambios en un portátil, en un contenedor y en un servidor.
 
-## References
+## Referencias
 
 - [python-dotenv](https://github.com/theskumar/python-dotenv)
-- [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/), and [secret types](https://docs.pydantic.dev/latest/api/types/#pydantic.types.SecretStr)
-- *The Twelve-Factor App*: [store config in the environment](https://12factor.net/config)
+- [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/), y los [tipos secretos](https://docs.pydantic.dev/latest/api/types/#pydantic.types.SecretStr)
+- *The Twelve-Factor App*: [guarda la configuración en el entorno](https://12factor.net/config)

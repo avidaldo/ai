@@ -1,26 +1,26 @@
-# Python Data Essentials: NumPy and pandas
+# Python para datos, lo esencial: NumPy y pandas
 
-The two libraries that almost every AI project in Python stands on: NumPy for numerical arrays and pandas for tables. This folder covers what you need to load, inspect, select, reshape and combine the data of your projects.
+Las dos bibliotecas en las que se apoya casi cualquier proyecto de IA en Python: NumPy para arrays numéricos y pandas para tablas. Esta carpeta cubre lo que necesitas para cargar, inspeccionar, seleccionar, reorganizar y combinar los datos de tus proyectos.
 
-## Path
+## Itinerario
 
-| # | Tier | Item | Content |
+| # | Nivel | Elemento | Contenido |
 | --- | --- | --- | --- |
-| 1 | ★ core | [NumPy](numpy/numpy1.ipynb) | Arrays and their data types, creating arrays, indexing and slicing, reshaping, random numbers |
-| | support | [Lists vs NumPy arrays: exercises](numpy/complementary/lists_nd_arrays_examples.ipynb) | Small functions solved with plain lists and with NumPy |
-| 2 | standard | [NumPy for algebraic operations](numpy/numpy2_algebra.ipynb) | Identity and transpose matrices, matrix operations, `@` and `np.dot` |
-| | support | [Matrices and tensors in AI](https://github.com/avidaldo/compare-python-c-efficiency/blob/main/02_matrices_in_ai.ipynb) | From single numbers to tensors; the dot product and matrix multiplication, and why AI is mostly that. Before the exercises, if a 7×7 image as a matrix is new to you |
-| | project | [numpy-mnist](https://github.com/avidaldo/numpy-mnist), the repository you forked in stage 1 | Two dozen exercises on handwritten digits as a 60,000×28×28 array, with tests that check your answers |
-| | support | [Fancy indexing, step by step](numpy/complementary/fancy_indexing_step_by_step.ipynb) | Indexing with arrays of indices, and broadcasting, on arrays small enough to print, up to three index arrays that cut a different window from each image |
-| | deep dive | [Shifting every image without a loop](https://github.com/avidaldo/numpy-mnist/blob/main/vectorised_shift.ipynb), in numpy-mnist | Exercise 22's shift vectorised, checked against the loop and timed part by part |
-| 3 | ★ core | [pandas: Series and DataFrame](pandas/pandas_structures.ipynb) | The two pandas structures and how they relate to NumPy arrays |
-| | support | [A DataFrame from different structures](pandas/complementary/df_from_structures.ipynb) | Building one DataFrame from lists, dictionaries and arrays |
-| 4 | ★ core | [DataFrame operations](pandas/pandas_dataframe_op.ipynb) | Managing columns and rows, selecting and slicing, filtering, sorting, basic aggregations |
-| 5 | ★ core | [DataFrame transformations and reshaping](pandas/pandas_transformations.ipynb) | `map`, `apply` and `transform`, grouping, `assign`, reshaping with `melt` and `pivot` |
-| | project | [Regulations assistant](https://github.com/avidaldo/fp-regulations-assistant), the project of PIA | Fork it and read its README. Its data, the table of articles and the clean inbox, is given with two notebooks that read it with pandas; the group builds the assistant step by step from stage 6, *Building with language models*: its steps and their weeks are in its [work plan](https://github.com/avidaldo/fp-regulations-assistant/blob/main/WORK_PLAN.md) |
-| | deep dive | The deep dives of [Data preparation](../../saa/data-preparation/README.md#path) | One step of preparing data for a model per notebook: exploring a dataset, correlation, outliers, skewed distributions…, each in that path after the step it extends. The path of Data preparation itself comes later, with supervised learning |
+| 1 | ★ esencial | [NumPy](numpy/numpy1.ipynb) | Los arrays y sus tipos de datos, crear arrays, indexación y *slicing*, cambiar la forma, números aleatorios |
+| | apoyo | [Listas frente a arrays de NumPy: ejercicios](numpy/complementary/lists_nd_arrays_examples.ipynb) | Pequeñas funciones resueltas con listas normales y con NumPy |
+| 2 | estándar | [NumPy para operaciones algebraicas](numpy/numpy2_algebra.ipynb) | Matrices identidad y traspuestas, operaciones con matrices, `@` y `np.dot` |
+| | apoyo | [Matrices y tensores en IA](https://github.com/avidaldo/compare-python-c-efficiency/blob/main/02_matrices_in_ai.ipynb) | De números sueltos a tensores; el producto escalar y la multiplicación de matrices, y por qué la IA es sobre todo eso. Antes de los ejercicios, si una imagen de 7×7 como matriz es algo nuevo para ti |
+| | proyecto | [numpy-mnist](https://github.com/avidaldo/numpy-mnist), el repositorio del que hiciste un fork en la etapa 1 | Dos docenas de ejercicios con dígitos manuscritos como un array de 60.000×28×28, con pruebas que comprueban tus respuestas |
+| | apoyo | [Indexación avanzada, paso a paso](numpy/complementary/fancy_indexing_step_by_step.ipynb) | Indexar con arrays de índices, y el *broadcasting*, con arrays lo bastante pequeños como para imprimirlos, hasta tres arrays de índices que recortan una ventana distinta de cada imagen |
+| | profundización | [Desplazar todas las imágenes sin un bucle](https://github.com/avidaldo/numpy-mnist/blob/main/vectorised_shift.ipynb), en numpy-mnist | El desplazamiento del ejercicio 22 vectorizado, comprobado frente al bucle y cronometrado parte por parte |
+| 3 | ★ esencial | [pandas: Series y DataFrame](pandas/pandas_structures.ipynb) | Las dos estructuras de pandas y cómo se relacionan con los arrays de NumPy |
+| | apoyo | [Un DataFrame a partir de distintas estructuras](pandas/complementary/df_from_structures.ipynb) | Construir un mismo DataFrame a partir de listas, diccionarios y arrays |
+| 4 | ★ esencial | [Operaciones con DataFrames](pandas/pandas_dataframe_op.ipynb) | Gestionar columnas y filas, seleccionar y recortar, filtrar, ordenar, agregaciones básicas |
+| 5 | ★ esencial | [Transformaciones y reorganización de DataFrames](pandas/pandas_transformations.ipynb) | `map`, `apply` y `transform`, agrupar, `assign`, reorganizar con `melt` y `pivot` |
+| | proyecto | [Asistente de normativa](https://github.com/avidaldo/fp-regulations-assistant), el proyecto de PIA | Haz un fork y lee su README. Sus datos, la tabla de artículos y la bandeja de entrada limpia, se dan con dos notebooks que los leen con pandas; el grupo construye el asistente paso a paso desde la etapa 6, *Construir con modelos de lenguaje*: sus pasos y sus semanas están en su [plan de trabajo](https://github.com/avidaldo/fp-regulations-assistant/blob/main/WORK_PLAN.md) |
+| | profundización | Las profundizaciones de [Preparación de datos](../../saa/data-preparation/README.md#path) | Un paso de la preparación de datos para un modelo por notebook: explorar un conjunto de datos, correlación, valores atípicos, distribuciones asimétricas…, cada uno en ese itinerario después del paso que amplía. El propio itinerario de Preparación de datos llega más tarde, con el aprendizaje supervisado |
 
-## References
+## Referencias
 
 - [NumPy: the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html)
-- [pandas cheat sheet](https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf) (official)
+- [Chuleta de pandas](https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf) (oficial)
